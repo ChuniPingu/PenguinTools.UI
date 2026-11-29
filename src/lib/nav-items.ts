@@ -39,12 +39,9 @@ export function useNavGroups(): NavGroup[] {
   return useMemo(
     () => [
       {
-        label: t("ui.nav.groups.export"),
-        items: [{ title: t("ui.nav.pages.option"), url: "/option", icon: PackageIcon }],
-      },
-      {
         label: t("ui.nav.groups.convert"),
         items: [
+          { title: t("ui.nav.pages.option"), url: "/option", icon: PackageIcon },
           { title: t("ui.nav.pages.chart"), url: "/chart", icon: FileIcon },
           { title: t("ui.nav.pages.jacket"), url: "/jacket", icon: ImageIcon },
           { title: t("ui.nav.pages.audio"), url: "/audio", icon: AudioLinesIcon },

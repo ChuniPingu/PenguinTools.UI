@@ -107,7 +107,6 @@
   },
   "nav": {
     "groups": {
-      "export": "Export",
       "convert": "Convert",
       "extract": "Extract",
       "system": "System"
