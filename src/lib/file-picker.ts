@@ -96,9 +96,6 @@ function filter(nameKey: FilterNameKey, extensions: string[]): FileFilter {
   };
 }
 
-export const CHART_FILE_FILTERS: FileFilter[] = [
-  filter("ui.filePicker.filters.chart", ["mgxc", "ugc", "sus"]),
-];
 export const CHART_SOURCE_FILTERS: FileFilter[] = [
   filter("ui.filePicker.filters.chart", ["mgxc", "ugc"]),
 ];

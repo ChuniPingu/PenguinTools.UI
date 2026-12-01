@@ -17,7 +17,7 @@ import {
   getExtension,
   suggestedPath,
 } from "@/lib/convert-files";
-import { CHART_FILE_FILTERS, pickSavePath } from "@/lib/file-picker";
+import { CHART_SOURCE_FILTERS, pickSavePath } from "@/lib/file-picker";
 import { useChartInspection } from "@/hooks/use-chart-inspection";
 import { useToolPageStore } from "@/stores/tool-page-store";
 
@@ -30,7 +30,7 @@ export function ChartPage() {
   const { fileChangedAt, inspectChart, query } = useChartInspection("chart");
 
   const loadChart = (path: string) => {
-    if (path && getExtension(path) === "c2s") {
+    if (path && (classifyConvertFile(path) !== "chart" || getExtension(path) === "c2s")) {
       notifyInfo(t("ui.chart.notify.invalidDrop"));
       return;
     }
@@ -97,7 +97,7 @@ export function ChartPage() {
               historyKey="convert.chart.input"
               label={t("ui.common.fields.chartFile")}
               value={chartPath}
-              filters={CHART_FILE_FILTERS}
+              filters={CHART_SOURCE_FILTERS}
               onChange={loadChart}
             />
           </FieldGroup>

@@ -534,7 +534,7 @@
       "mgxcId": "MGXC ID"
     },
     "notify": {
-      "invalidDrop": "Drop an MGXC, UGC, or SUS chart file here.",
+      "invalidDrop": "Drop an MGXC or UGC chart file here.",
       "missingChart": "Select a valid chart file first.",
       "invalidSongIdOrBpm": "Check the Song ID and Display BPM values."
     },

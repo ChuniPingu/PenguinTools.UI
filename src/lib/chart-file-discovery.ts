@@ -1,10 +1,9 @@
-export const CHART_FILE_DISCOVERY_FORMATS = ["mgxc", "ugc", "sus"] as const;
+export const CHART_FILE_DISCOVERY_FORMATS = ["mgxc", "ugc"] as const;
 export const DEFAULT_CHART_FILE_DISCOVERY = "[mgxc, ugc]";
 
 const LEGACY_CHART_FILE_DISCOVERY_FORMATS: Record<number, string> = {
   0: "mgxc",
   1: "ugc",
-  2: "sus",
 };
 
 export function parseChartFileDiscovery(value: string): string[] {
