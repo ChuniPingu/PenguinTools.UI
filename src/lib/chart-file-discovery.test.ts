@@ -13,23 +13,19 @@ describe("chart file discovery order", () => {
   });
 
   it("parses and serializes the CLI list format", () => {
-    expect(parseChartFileDiscovery("[mgxc, ugc, sus]")).toEqual(["mgxc", "ugc", "sus"]);
+    expect(parseChartFileDiscovery("[mgxc, ugc]")).toEqual(["mgxc", "ugc"]);
     expect(parseChartFileDiscovery("mgxc, 'ugc'")).toEqual(["mgxc", "ugc"]);
-    expect(serializeChartFileDiscovery(["sus", "mgxc"])).toBe("[sus, mgxc]");
+    expect(serializeChartFileDiscovery(["ugc", "mgxc"])).toBe("[ugc, mgxc]");
   });
 
   it("normalizes CLI format names and legacy numeric enum values", () => {
-    expect(normalizeChartFileDiscovery([0, "Ugc", "sus", "unknown", 99, "ugc"])).toEqual([
-      "mgxc",
-      "ugc",
-      "sus",
-    ]);
+    expect(normalizeChartFileDiscovery([0, "Ugc", "unknown", 99, "ugc"])).toEqual(["mgxc", "ugc"]);
   });
 
   it("moves formats without mutating the original order", () => {
-    const formats = ["mgxc", "ugc", "sus"];
+    const formats = ["mgxc", "ugc"];
 
-    expect(moveChartFormat(formats, 0, 2)).toEqual(["ugc", "sus", "mgxc"]);
-    expect(formats).toEqual(["mgxc", "ugc", "sus"]);
+    expect(moveChartFormat(formats, 0, 1)).toEqual(["ugc", "mgxc"]);
+    expect(formats).toEqual(["mgxc", "ugc"]);
   });
 });

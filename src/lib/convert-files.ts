@@ -1,6 +1,6 @@
 import { getBaseName, getStem, joinPath } from "@/lib/paths";
 
-export const CHART_EXTENSIONS = ["mgxc", "ugc", "sus", "c2s"] as const;
+export const CHART_EXTENSIONS = ["mgxc", "ugc", "c2s"] as const;
 export const IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "bmp", "webp"] as const;
 export const AUDIO_EXTENSIONS = ["wav", "ogg", "mp3"] as const;
 
