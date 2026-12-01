@@ -102,7 +102,7 @@ describe("direct convert CLI arguments", () => {
 
   it("emits option build overrides with their exact values", () => {
     const args = optionBuildArgs("input", "out", {
-      chartFileDiscovery: "[ugc, sus]",
+      chartFileDiscovery: "[ugc, mgxc]",
       batchSize: 4,
       hcaKey: "32931609366120192",
       generateEventXml: true,
@@ -125,7 +125,7 @@ describe("direct convert CLI arguments", () => {
       "input",
       "out",
       "--chart-file-discovery",
-      "[ugc, sus]",
+      "[ugc, mgxc]",
       "--batch-size",
       "4",
       "--hca-key",

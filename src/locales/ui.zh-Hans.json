@@ -521,7 +521,7 @@
       "mgxcId": "MGXC ID"
     },
     "notify": {
-      "invalidDrop": "请拖入 MGXC、UGC 或 SUS 谱面文件。",
+      "invalidDrop": "请拖入 MGXC 或 UGC 谱面文件。",
       "missingChart": "请先选择有效的谱面文件。",
       "invalidSongIdOrBpm": "请检查歌曲 ID 和显示 BPM。"
     },
