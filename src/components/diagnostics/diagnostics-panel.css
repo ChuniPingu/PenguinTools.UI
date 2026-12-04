@@ -231,7 +231,7 @@
 }
 
 .diagnostics-location-cell {
-  font-family: Consolas, "SFMono-Regular", monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
