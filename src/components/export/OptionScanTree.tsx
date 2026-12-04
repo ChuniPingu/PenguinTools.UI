@@ -165,7 +165,7 @@ export function OptionScanTree({
                           <DifficultyBadge
                             difficulty={chartDifficultyIdFromName(chart.difficulty) ?? -1}
                             size="chip"
-                            className="max-w-[7.5rem] shrink truncate"
+                            className="max-w-[7.5rem] shrink"
                           >
                             {chartTreeLabel(chart)}
                           </DifficultyBadge>

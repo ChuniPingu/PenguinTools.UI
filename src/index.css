@@ -17,6 +17,12 @@
   --typeset-flow: 1em;
 }
 
+@utility badge-label {
+  /* Center Plex's visible glyphs within small badges without shifting their icons. */
+  position: relative;
+  inset-block-start: 0.04em;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

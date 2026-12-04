@@ -50,7 +50,7 @@ export function DifficultyBadge({
       }}
       {...props}
     >
-      {children}
+      <span className="badge-label min-w-0 truncate">{children}</span>
     </Badge>
   );
 }
