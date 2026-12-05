@@ -1,18 +1,24 @@
+import { useTranslation } from "react-i18next";
+
 export function TilOverlapDiagram() {
+  const { t } = useTranslation();
+
   return (
     <figure data-not-typeset className="my-5 space-y-2">
       <div className="grid gap-3 md:grid-cols-3">
         <div className="flex flex-col border border-border bg-card p-3">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-foreground">1. 部分重叠</span>
+            <span className="text-xs font-semibold text-foreground">
+              {t("ui.help.diagrams.tilOverlap.partial.title")}
+            </span>
             <span className="border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-              直接支持
+              {t("ui.help.diagrams.tilOverlap.partial.badge")}
             </span>
           </div>
           <svg
             viewBox="0 0 220 120"
             role="img"
-            aria-label="部分重叠示意图"
+            aria-label={t("ui.help.diagrams.tilOverlap.partial.ariaLabel")}
             className="h-auto w-full"
           >
             <rect
@@ -84,22 +90,24 @@ export function TilOverlapDiagram() {
               B (TIL 2)
             </text>
             <text x="110" y="104" textAnchor="middle" fontSize="10" fill="var(--muted-foreground)">
-              SLA 按音符位置生成，互不影响
+              {t("ui.help.diagrams.tilOverlap.partial.footer")}
             </text>
           </svg>
         </div>
 
         <div className="flex flex-col border border-border bg-card p-3">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-foreground">2. 内部嵌套重叠</span>
+            <span className="text-xs font-semibold text-foreground">
+              {t("ui.help.diagrams.tilOverlap.nested.title")}
+            </span>
             <span className="border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-              自动处理
+              {t("ui.help.diagrams.tilOverlap.nested.badge")}
             </span>
           </div>
           <svg
             viewBox="0 0 220 120"
             role="img"
-            aria-label="内部嵌套重叠示意图"
+            aria-label={t("ui.help.diagrams.tilOverlap.nested.ariaLabel")}
             className="h-auto w-full"
           >
             <rect
@@ -140,7 +148,7 @@ export function TilOverlapDiagram() {
               fontWeight="600"
               fill="var(--foreground)"
             >
-              外层 A (TIL 2)
+              {t("ui.help.diagrams.tilOverlap.nested.outer")}
             </text>
             <rect
               x="60"
@@ -160,25 +168,27 @@ export function TilOverlapDiagram() {
               fontWeight="600"
               fill="var(--foreground)"
             >
-              内层 B: TIL 1 → TIL 3
+              {t("ui.help.diagrams.tilOverlap.nested.inner")}
             </text>
             <text x="110" y="104" textAnchor="middle" fontSize="10" fill="var(--muted-foreground)">
-              自动分配到更高 TIL，保持各自流速
+              {t("ui.help.diagrams.tilOverlap.nested.footer")}
             </text>
           </svg>
         </div>
 
         <div className="flex flex-col border border-border bg-card p-3">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-foreground">3. 完全重叠冲突</span>
+            <span className="text-xs font-semibold text-foreground">
+              {t("ui.help.diagrams.tilOverlap.exact.title")}
+            </span>
             <span className="border border-destructive/30 bg-destructive/10 px-1.5 py-0.5 text-[11px] font-medium text-[var(--diagnostic-red)]">
-              需错开 ≥ 1/384
+              {t("ui.help.diagrams.tilOverlap.exact.badge")}
             </span>
           </div>
           <svg
             viewBox="0 0 220 120"
             role="img"
-            aria-label="完全重叠冲突示意图"
+            aria-label={t("ui.help.diagrams.tilOverlap.exact.ariaLabel")}
             className="h-auto w-full"
           >
             <rect
@@ -223,16 +233,16 @@ export function TilOverlapDiagram() {
               A (TIL 1) + B (TIL 2)
             </text>
             <text x="110" y="69" textAnchor="middle" fontSize="9.5" fill="var(--diagnostic-red)">
-              同时间 · 同轨道 · 同宽度
+              {t("ui.help.diagrams.tilOverlap.exact.conflict")}
             </text>
             <text x="110" y="104" textAnchor="middle" fontSize="10" fill="var(--muted-foreground)">
-              时间错开 1 个 C2S tick (1/384) 即可解开
+              {t("ui.help.diagrams.tilOverlap.exact.footer")}
             </text>
           </svg>
         </div>
       </div>
       <figcaption className="text-center text-xs text-muted-foreground">
-        同一时刻下三种 TIL 重叠场景在企鹅工具箱中的转换行为对比
+        {t("ui.help.diagrams.tilOverlap.caption")}
       </figcaption>
     </figure>
   );

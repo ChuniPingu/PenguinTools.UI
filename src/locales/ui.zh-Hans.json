@@ -358,9 +358,33 @@
       "next": "下一篇",
       "codeSnippet": "示例",
       "copyCode": "复制",
-      "copied": "已复制",
-      "fallbackNoticeTitle": "暂仅提供简体中文正文",
-      "fallbackNotice": "帮助文档目前仅提供简体中文版本，英文翻译将在后续版本补齐"
+      "copied": "已复制"
+    },
+    "diagrams": {
+      "tilOverlap": {
+        "caption": "同一时刻下三种 TIL 重叠场景在企鹅工具箱中的转换行为对比",
+        "partial": {
+          "title": "1. 部分重叠",
+          "badge": "直接支持",
+          "ariaLabel": "部分重叠示意图",
+          "footer": "SLA 按音符位置生成，互不影响"
+        },
+        "nested": {
+          "title": "2. 内部嵌套重叠",
+          "badge": "自动处理",
+          "ariaLabel": "内部嵌套重叠示意图",
+          "outer": "外层 A (TIL 2)",
+          "inner": "内层 B: TIL 1 → TIL 3",
+          "footer": "自动分配到更高 TIL，保持各自流速"
+        },
+        "exact": {
+          "title": "3. 完全重叠冲突",
+          "badge": "需错开 ≥ 1/384",
+          "ariaLabel": "完全重叠冲突示意图",
+          "conflict": "同时间 · 同轨道 · 同宽度",
+          "footer": "时间错开 1 个 C2S tick (1/384) 即可解开"
+        }
+      }
     },
     "enlargeImage": "放大截图",
     "imageTitle": "操作示意图"

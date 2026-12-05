@@ -371,9 +371,33 @@
       "next": "Next",
       "codeSnippet": "Example",
       "copyCode": "Copy",
-      "copied": "Copied",
-      "fallbackNoticeTitle": "Chinese documentation",
-      "fallbackNotice": "The help articles are currently written in Simplified Chinese. An English translation will be added in a future update."
+      "copied": "Copied"
+    },
+    "diagrams": {
+      "tilOverlap": {
+        "caption": "How PenguinTools handles three TIL overlap cases at the same timestamp",
+        "partial": {
+          "title": "1. Partial overlap",
+          "badge": "Supported",
+          "ariaLabel": "Partial overlap diagram",
+          "footer": "SLAs follow note positions independently"
+        },
+        "nested": {
+          "title": "2. Nested overlap",
+          "badge": "Auto-resolved",
+          "ariaLabel": "Nested overlap diagram",
+          "outer": "Outer A (TIL 2)",
+          "inner": "Inner B: TIL 1 → TIL 3",
+          "footer": "Inner moves to a higher TIL to keep speeds"
+        },
+        "exact": {
+          "title": "3. Exact overlap conflict",
+          "badge": "Offset ≥ 1/384",
+          "ariaLabel": "Exact overlap conflict diagram",
+          "conflict": "Same time · lane · width",
+          "footer": "Offset by 1 C2S tick (1/384) to resolve"
+        }
+      }
     },
     "enlargeImage": "Enlarge screenshot",
     "imageTitle": "Setting reference"

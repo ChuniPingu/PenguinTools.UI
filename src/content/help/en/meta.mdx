@@ -1,0 +1,151 @@
+---
+title: "#meta Comment Directives"
+shortTitle: "#meta Directives"
+order: 2
+---
+
+Some CHUNITHM song properties (such as built-in stages, field line colors, genres, or custom field walls) cannot be stored directly in `mgxc` or `ugc` fields. You can add `#meta` directives in Margrete's **Comments** tab, and PenguinTools will write them into the exported game data automatically.
+
+## Directive reference
+
+| Group    | Directive   | Syntax                                          | Purpose                                                                |
+| -------- | ----------- | ----------------------------------------------- | ---------------------------------------------------------------------- |
+| Common   | `stage`     | `#meta stage <StringID>`                        | Use a built-in game stage                                              |
+| Common   | `fline`     | `#meta fline <StringID>`                        | Set field line color (custom backgrounds only)                         |
+| Common   | `genre`     | `#meta genre <StringID>`                        | Set song genre                                                         |
+| Common   | `wetag`     | `#meta wetag <StringID>`                        | Set WORLD'S END tag                                                    |
+| Common   | `main`      | `#meta main [true\|false]`                      | Mark the baseline chart when merging difficulties                      |
+| Common   | `date`      | `#meta date <yyyyMMdd>`                         | Set song release date (8-digit `yyyyMMdd`)                             |
+| Advanced | `ignore`    | `#meta ignore [true\|false]`                    | Skip this chart during folder scanning                                 |
+| Advanced | `bg`        | `#meta bg <image path>`                         | Set a custom background image (overrides chart properties and `stage`) |
+| Advanced | `bg_offset` | `#meta bg_offset <integer>`                     | Adjust the vertical offset of a custom background (default `160`)      |
+| Advanced | `nf_color`  | `#meta nf_color <auto\|default\|color1 color2>` | Set notes field base colors (custom backgrounds only)                  |
+| Advanced | `wall`      | `#meta wall <path> [normal\|wide] [ID]`         | Generate a custom field wall (requires `wallbind`)                     |
+
+## Syntax and Assets lookup
+
+In Margrete, open **Edit chart property** → **Comments** and add one directive per line:
+
+![Margrete Comments tab example](/help/chart-comments.png "Add #meta directives line by line in Edit chart property → Comments")
+
+- **Directive names are case-sensitive**: Always use lowercase `#meta <name>`.
+  - Separate arguments with spaces; wrap paths or names containing spaces in double quotes (`"`).
+- **Boolean arguments**: Accept `true` / `false`, `1` / `0`, or `yes` / `no`.
+  - `main` and `ignore` default to `true` when the argument is omitted.
+- **`StringID` arguments** (for `stage`, `fline`, `genre`, `wetag`):
+  - **1 argument**: Looks up the entry by ID or name in **Assets** (for example, `#meta stage 7101`, `#meta wetag 狂`).
+  - **2 arguments**: Sets a custom ID and display name directly without requiring an entry in **Assets** (for example, `#meta genre 1000 "Custom"`).
+
+## Common directives
+
+### `#meta stage` — Use a built-in stage
+
+```text
+#meta stage 7101
+```
+
+Selects which built-in game stage this song uses. When set, the background file configured in the chart is no longer exported as a custom stage.\
+If `#meta bg` is also present in the same chart, `#meta bg` takes precedence.
+
+### `#meta fline` — Set field line color
+
+```text
+#meta fline 1
+```
+
+Sets the lane dividing line color during gameplay. This directive only applies when using a **custom background**.\
+Built-in stages always use their own built-in field line color.
+
+### `#meta genre` — Set genre
+
+```text
+#meta genre 0
+```
+
+Sets the song's genre category in the song select menu.\
+Uncheck **Ignore chart genre** in **Export Option** for this directive to take effect.
+
+### `#meta wetag` — Set WORLD'S END tag
+
+```text
+#meta wetag 狂
+```
+
+Sets the tag text displayed on a WORLD'S END chart (such as `狂`, `招`, or `光`). You can enter either the tag text or its ID from **Assets**.
+
+### `#meta main` — Set the baseline chart
+
+```text
+#meta main true
+```
+
+When a song has multiple difficulties (such as EXPERT and MASTER), PenguinTools merges them into one song by Song ID.\
+Shared fields such as title and artist can only come from one difficulty — that chart is the **baseline chart**.
+
+Add `#meta main` to the chart you want to use as the baseline.\
+If multiple difficulties include this directive, the first scanned chart is used; if none includes it, the highest difficulty is used by default.
+
+### `#meta date` — Set release date
+
+```text
+#meta date 20260721
+```
+
+Sets a custom release date in `Music.xml` using the 8-digit `yyyyMMdd` format (for example, `20260721` for July 21, 2026).
+
+## Advanced directives
+
+### `#meta ignore` — Skip this chart
+
+```text
+#meta ignore
+```
+
+Skips this chart file when scanning folders in **Export Option**. Useful for drafts, test versions, or backup charts kept in the scan folder.
+
+### `#meta bg` — Override custom background image
+
+```text
+#meta bg "images/custom bg.png"
+```
+
+Sets a custom background image path explicitly. Relative paths are resolved from the chart file's directory.\
+This directive has the highest priority and overrides both the chart property background and `#meta stage`.
+
+### `#meta bg_offset` — Adjust background vertical offset
+
+```text
+#meta bg_offset 160
+```
+
+Adjusts the vertical offset (in pixels, default `160`) when generating the custom background texture.
+
+### `#meta nf_color` — Set notes field base colors
+
+```text
+#meta nf_color auto
+#meta nf_color #370035 #303059
+#meta nf_color default
+```
+
+Sets the lane floor colors under a **custom background**. Defaults to neutral gray when omitted:
+
+- **`auto`**: Automatically extracts dominant colors from the generated background image.
+- **`<color1> <color2>`**: Specifies two RGB hex colors in order.
+- **`default`**: Uses the default neutral gray colors (`#1E1E1E` and `#505050`).
+
+### `#meta wall` — Generate a custom field wall
+
+```text
+#meta wall "images/wall.png" wide
+#meta wall "images/wall.png" normal 1009978
+```
+
+- **Path**: Supports relative paths (resolved from the chart file's directory) or absolute paths.
+- **Width (optional)**: Defaults to `wide` (wide walls like Melodiniq), or specify `normal`.
+- **Wall ID (optional)**: Defaults to `1000000 + Song ID` when omitted.
+
+<Callout type="warn" title="Requires the wallbind plugin">
+  The base game does not load custom field walls by default. Install the [`wallbind`
+  plugin](https://github.com/ChuniPingu/wallbind#install) to display them in-game.
+</Callout>

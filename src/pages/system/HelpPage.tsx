@@ -12,7 +12,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { DocCallout } from "@/components/help/docs/DocCallout";
 import { HelpMdxArticle } from "@/components/help/docs/DocComponents";
 import {
   DEFAULT_HELP_TOPIC,
@@ -168,7 +167,7 @@ export function HelpPage() {
 function HelpPageContent({ topic }: Readonly<{ topic: HelpTopicId }>) {
   const { t, i18n } = useTranslation();
   const location = useLocation();
-  const { doc, previous, next, docs, isFallbackLocale } = getHelpDoc(topic, i18n.language);
+  const { doc, previous, next, docs } = getHelpDoc(topic, i18n.language);
   const viewportRef = useRef<HTMLDivElement>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState<string | null>(doc.toc[0]?.id ?? null);
@@ -291,16 +290,6 @@ function HelpPageContent({ topic }: Readonly<{ topic: HelpTopicId }>) {
 
         <ScrollArea viewportRef={viewportRef} className="min-h-0 flex-1">
           <main className="mx-auto w-full max-w-[56rem] px-6 py-8 sm:px-10 lg:px-12">
-            {isFallbackLocale ? (
-              <DocCallout
-                type="info"
-                title={t("ui.help.page.fallbackNoticeTitle")}
-                className="mt-0 mb-6"
-              >
-                <p>{t("ui.help.page.fallbackNotice")}</p>
-              </DocCallout>
-            ) : null}
-
             <header className="mb-7 border-b border-border/70 pb-5">
               <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
                 {doc.title}

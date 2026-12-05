@@ -1,0 +1,107 @@
+---
+title: Build and Export an Option Pack
+shortTitle: Export Option
+order: 1
+---
+
+**Export Option** packages UMIGURI charts together with their audio, jackets, and backgrounds into an Option folder ready for CHUNITHM.
+
+## Prepare charts and folders
+
+<Steps>
+  <Step title="Fill in chart properties">
+    1. In Margrete, open **Edit chart property** → **Basic Info** and enter a positive integer for `Song ID` (prefer **5000–7999** or **10000+** to avoid built-in songs and WORLD'S END charts).
+
+    2. Fill in the title, artist, level, and select the audio, jacket, and background files.
+        - `Title (Reading)` usually takes ASCII letters or katakana; if left blank, a sort name is generated automatically.
+        - To use a built-in stage, field line color, or custom wall, see the [`#meta` directive guide](/help/meta).
+
+    ![Song ID in Margrete Basic Info](/help/song-id.png "Set a numeric Song ID in Basic Info")
+
+  </Step>
+
+  <Step title="Organize chart folders">
+    Place each song's folder inside a single root folder (nested subfolders are supported and scanned recursively):
+
+    <Files>
+      <Folder name="charts" comment="Select this folder in Export Option">
+        <Folder name="song-6001">
+          <File name="master.mgxc" comment="Song ID 6001" />
+          <File name="expert.mgxc" comment="Difficulties of the same song must share the same Song ID" />
+          <File name="audio.wav" comment="48 kHz WAV / FLAC recommended" />
+          <File name="jacket.png" />
+        </Folder>
+        <Folder name="worlds-end-6002">
+          <File name="we.mgxc" comment="WORLD'S END requires its own Song ID" />
+          <File name="audio.ogg" />
+          <File name="jacket.jpg" />
+        </Folder>
+        <File name="options.json" comment="Created automatically when saving or exporting" />
+      </Folder>
+    </Files>
+
+  </Step>
+
+  <Step title="Scan and export">
+    In **Export Option**, select that root folder, enter a 1–4 character Option name starting with `A` (such as `A001` or `A1`), review the scanned preview, and click **Convert**.
+  </Step>
+</Steps>
+
+## Multi-difficulty merging
+
+- **Merge by Song ID**: Shared song metadata (title, jacket, audio, stage, and so on) is read from the **baseline chart**.
+- **Baseline difficulty**: Add [`#meta main true`](/help/meta#meta-main--set-the-baseline-chart) in **Comments** to pick one explicitly; if none is marked, the highest difficulty is used.
+- **Format priority**: When the same song and difficulty exist in multiple formats, the first matching format in **Chart formats** is used (default: `mgxc → ugc`).
+
+<Callout type="warn" title="WORLD'S END must use a separate Song ID">
+  Sharing a Song ID with regular difficulties causes the other difficulties to disappear from the
+  in-game song list. Assign WORLD'S END charts a separate Song ID.
+</Callout>
+
+## Quick reference
+
+| Setting                | Notes                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| **Option name**        | Must be 1–4 characters starting with `A` (such as `A001` or `A1`), or the game will not load it. |
+| **Event.xml**          | Enable when including ULTIMA or WORLD'S END charts to generate unlock events automatically.      |
+| **ReleaseTag / Genre** | Controls version and genre categories.                                                           |
+
+## Output layout
+
+Exporting creates an `<Option name>` folder at the destination. Copy it directly into your game data's `option` directory:
+
+<Files>
+  <Folder name="A001">
+    <Folder name="music">
+      <Folder name="music6001">
+        <File name="Music.xml" />
+        <File name="6001_03.c2s" comment="Chart" />
+        <File name="CHU_UI_Jacket_6001.dds" comment="Jacket" />
+      </Folder>
+    </Folder>
+    <Folder name="cueFile" comment="Audio">
+      <Folder name="cueFile6001">
+        <File name="CueFile.xml" />
+        <File name="music6001.acb" />
+        <File name="music6001.awb" />
+      </Folder>
+    </Folder>
+    <Folder name="stage" defaultOpen={false} comment="Generated for custom backgrounds">
+      <File name="Stage.xml / st_*.afb / nf_*.afb" />
+    </Folder>
+    <Folder
+      name="event"
+      defaultOpen={false}
+      comment="Generated when Event.xml is enabled with ULTIMA / WORLD'S END"
+    >
+      <File name="Event.xml" />
+    </Folder>
+    <Folder name="releaseTag" defaultOpen={false} comment="Generated for custom version categories">
+      <File name="ReleaseTag.xml" />
+    </Folder>
+    <Folder name="ddsFieldWall" defaultOpen={false} comment="Generated when using #meta wall">
+      <File name="DDSFieldWall.xml / *.dds" />
+    </Folder>
+    <File name="wallbind.json" comment="Generated when using #meta wall" />
+  </Folder>
+</Files>

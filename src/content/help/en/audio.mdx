@@ -1,0 +1,28 @@
+---
+title: Audio Normalization and Sync
+shortTitle: Audio & Sync
+order: 4
+---
+
+## Recommended formats
+
+Prefer **`48 kHz` `.wav` (or lossless `.flac`, or `.ogg` for smaller files)** when authoring and converting charts to avoid encoder delay and resampling drift.\
+Common formats such as `.m4a` and `.mp3` are also supported directly, though they may introduce a slight offset of several milliseconds.
+
+## Leading blank measure and manual offset
+
+In Margrete, open **Edit chart property** → **Basic Info** and set `Insert a blank bar before the first measure` to `Enabled` to prepend one blank measure to both the chart and the audio:
+
+![Leading blank measure setting in Margrete](/help/insert-blank-measure.png "Enable the leading blank measure")
+
+- **Measure offset**: Calculated from the chart's **initial BPM** and **initial time signature** (for example, at 120 BPM: `4/4` = `2.0s`, `3/4` = `1.5s`).
+- **Real offset** = `Measure offset` (when enabled) + `Manual offset`.
+
+## BGM preview range
+
+In **Basic Info** → **BGM**, expand `BGM preview range` and enter `Start` and `End` in seconds:
+
+![BGM preview range setting in Margrete](/help/bgm-preview-range.png "Set BGM preview range under Basic Info → BGM")
+
+- **Aligned with measure offset**: Enter timestamps relative to the original audio file; if the leading blank measure is enabled, PenguinTools **adds the measure offset automatically** on export.
+- **Keep preview start ≤ 180s**: Song previews fast-forward from the start of the track to your start time. The later it starts, the longer the wait, which may cause the game to stutter or freeze.

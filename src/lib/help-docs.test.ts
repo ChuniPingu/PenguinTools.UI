@@ -9,33 +9,47 @@ import {
 } from "@/lib/help-docs";
 
 describe("help docs registry", () => {
-  it("loads all four MDX chapters with metadata and extracted TOC entries", () => {
-    const { docs, isFallbackLocale } = getHelpDocs("zh-Hans");
-    expect(isFallbackLocale).toBe(false);
-    expect(docs.map((doc) => doc.id)).toEqual([...HELP_TOPICS]);
+  it("loads all four MDX chapters for both zh-Hans and en with metadata and TOC entries", () => {
+    for (const [language, expectedLocale] of [
+      ["zh-Hans", "zh-Hans"],
+      ["en", "en"],
+    ] as const) {
+      const { docs } = getHelpDocs(language);
+      expect(docs.map((doc) => doc.id)).toEqual([...HELP_TOPICS]);
 
-    for (const doc of docs) {
-      expect(doc.title.length).toBeGreaterThan(0);
-      expect(doc.toc.length).toBeGreaterThan(0);
+      for (const doc of docs) {
+        expect(doc.locale).toBe(expectedLocale);
+        expect(doc.title.length).toBeGreaterThan(0);
+        expect(doc.shortTitle.length).toBeGreaterThan(0);
+        expect(doc.toc.length).toBeGreaterThan(0);
+      }
     }
   });
 
-  it("marks non-Chinese locales as fallback while keeping articles available", () => {
-    const { docs, isFallbackLocale } = getHelpDocs("en");
-    expect(isFallbackLocale).toBe(true);
+  it("falls back to English docs for unsupported locales", () => {
+    const { docs } = getHelpDocs("fr");
     expect(docs).toHaveLength(HELP_TOPICS.length);
+    expect(docs[0]?.locale).toBe("en");
+  });
+
+  it("keeps cross-chapter #meta anchor ids aligned with option docs", () => {
+    const zhMeta = getHelpDoc("meta", "zh-Hans").doc;
+    const enMeta = getHelpDoc("meta", "en").doc;
+
+    expect(zhMeta.toc.some((item) => item.id === "meta-main--指定基准难度")).toBe(true);
+    expect(enMeta.toc.some((item) => item.id === "meta-main--set-the-baseline-chart")).toBe(true);
   });
 
   it("computes previous and next links across chapters", () => {
-    const first = getHelpDoc("option", "zh-Hans");
+    const first = getHelpDoc("option", "en");
     expect(first.previous).toBeNull();
     expect(first.next?.id).toBe("meta");
 
-    const middle = getHelpDoc("til", "zh-Hans");
+    const middle = getHelpDoc("til", "en");
     expect(middle.previous?.id).toBe("meta");
     expect(middle.next?.id).toBe("audio");
 
-    const last = getHelpDoc("audio", "zh-Hans");
+    const last = getHelpDoc("audio", "en");
     expect(last.previous?.id).toBe("til");
     expect(last.next).toBeNull();
   });

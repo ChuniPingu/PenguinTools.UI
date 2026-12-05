@@ -1,0 +1,49 @@
+---
+title: Timelines (TIL) and Speed Changes
+shortTitle: TIL & Speed Changes
+order: 3
+---
+
+## How TIL conversion works
+
+- **`TIL` → `SLP` + `SLA`**: PenguinTools converts timelines into C2S `SLP` (scroll speed changes) and `SLA` (rectangular speed-change regions), merging and optimizing regions automatically.
+- **Main timeline (`MainTil`)**: Controls the scroll speed of **bar lines** in-game.
+
+![Base timeline setting in Margrete](/help/main-til.png "Set Base timeline under Basic Info → Chart")
+
+## Moving slide nodes to another timeline
+
+1. In Margrete, hold `Ctrl + Left Click` to select the slide nodes you want to adjust.
+2. Run **Move Selected Notes to Current Timeline** from the `Edit` menu.
+
+A timeline only controls each node's scroll speed; the connecting ribbon shape is determined by adjacent nodes:
+
+<div data-not-typeset className="my-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+  <figure className="space-y-1.5">
+    <Screenshot
+      src="/help/slide-node-til.png"
+      alt="Moving the middle slide node to a higher-speed timeline in Margrete"
+      className="h-52 border-border/70 bg-muted/25 object-contain object-center"
+    />
+    <figcaption className="text-center text-xs text-muted-foreground">
+      Chart editor: only the middle node uses the fast timeline (start and end stay on the original
+      timeline)
+    </figcaption>
+  </figure>
+  <figure className="space-y-1.5">
+    <Screenshot
+      src="/help/slide-node-til-preview.webp"
+      alt="In-game preview of a slide whose middle node stretches along a faster timeline"
+      className="h-52 border-border/70 bg-muted/25 object-contain object-center"
+    />
+    <figcaption className="text-center text-xs text-muted-foreground">
+      In-game result: the middle node scrolls farther ahead, stretching the slide ribbon
+    </figcaption>
+  </figure>
+</div>
+
+## Overlapping notes rules
+
+In C2S, overlapping `SLA` regions follow **higher ID takes priority**. PenguinTools handles the three overlap cases as follows:
+
+<TilOverlapDiagram />
