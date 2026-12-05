@@ -19,7 +19,7 @@ export function DiagnosticMessage({
           {" "}
           <Link
             to={assetPath}
-            className="text-primary underline underline-offset-2 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="text-link underline underline-offset-2 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2"
             onClick={(event) => {
               event.stopPropagation();
               if (

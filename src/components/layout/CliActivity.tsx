@@ -105,7 +105,7 @@ function ActivityContent({ activity, count }: Readonly<{ activity: Activity; cou
         >
           <span
             className={cn(
-              "cli-activity-progress block h-full bg-cli-toggle-fg/35",
+              "cli-activity-progress block h-full bg-brand-indicator",
               progress.percent === null && "cli-activity-sweep",
             )}
             style={progress.percent !== null ? { width: `${progress.percent}%` } : undefined}

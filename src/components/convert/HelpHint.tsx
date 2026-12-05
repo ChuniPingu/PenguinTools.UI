@@ -199,7 +199,7 @@ function MetaHelpBody({
         <p>
           <Link
             to={assetPagePath(assetKind)}
-            className="font-medium text-primary underline underline-offset-2 hover:opacity-75"
+            className="font-medium text-link underline underline-offset-2 hover:decoration-2"
           >
             {t("ui.help.metadata.findInAssets", {
               name: t(`ui.assets.tabs.${assetKind}`),
@@ -223,7 +223,7 @@ function MetadataHelpHint({ kind }: Readonly<{ kind: MetadataHelpKind }>) {
 
   return (
     <Popover>
-      <PopoverTrigger className="text-xs/relaxed font-medium text-primary underline underline-offset-2 hover:opacity-75 focus-visible:outline-none">
+      <PopoverTrigger className="text-xs/relaxed font-medium text-link underline underline-offset-2 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2">
         {t("ui.help.metadata.trigger")}
       </PopoverTrigger>
       <PopoverContent className="flex w-[min(25rem,calc(100vw-2rem))] max-h-[min(28rem,var(--available-height))] flex-col gap-0 overflow-hidden p-0">

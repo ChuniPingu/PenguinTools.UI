@@ -19,7 +19,7 @@ export function createExtractNavIcon(BaseIcon: LucideIcon): NavIcon {
         <span
           className={cn(
             "pointer-events-none absolute -right-0.5 -bottom-0.5 flex size-[11px] items-center justify-center rounded-[2px]",
-            "bg-sidebar group-hover/menu-button:bg-sidebar-accent group-data-active/menu-button:bg-sidebar-accent",
+            "bg-sidebar group-hover/menu-button:bg-sidebar-accent group-data-active/menu-button:bg-brand-subtle group-data-active/menu-button:group-hover/menu-button:bg-brand-subtle",
           )}
         >
           <ArrowDownToLineIcon

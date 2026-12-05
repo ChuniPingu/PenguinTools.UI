@@ -14,7 +14,7 @@ export function AssetUsageHelp() {
 
   return (
     <Popover>
-      <PopoverTrigger className="text-xs font-medium text-primary underline underline-offset-2 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2">
+      <PopoverTrigger className="text-xs font-medium text-link underline underline-offset-2 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2">
         {t("ui.assets.help.trigger")}
       </PopoverTrigger>
       <PopoverContent align="start" className="w-[min(23rem,calc(100vw-2rem))]">

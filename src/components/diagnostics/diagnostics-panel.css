@@ -8,10 +8,12 @@
   --accent: #eeece6;
   --accent-foreground: var(--foreground);
   --primary: #3b3730;
+  --primary-border: var(--primary);
+  --primary-hover: color-mix(in srgb, var(--primary) 80%, var(--background));
   --primary-foreground: #fff;
   --diagnostics-head: #eeece8;
-  --diagnostics-selected: #f9efcf;
-  --diagnostics-marker: #b18114;
+  --diagnostics-selected: var(--brand-subtle);
+  --diagnostics-marker: var(--brand-indicator);
   --diagnostics-error: #ae342b;
   --diagnostics-warning: #90610c;
   --diagnostics-info: #4d6779;
@@ -45,8 +47,6 @@
   --primary: #ded7ca;
   --primary-foreground: #28231c;
   --diagnostics-head: #302c26;
-  --diagnostics-selected: #45381f;
-  --diagnostics-marker: #dfb656;
   --diagnostics-error: #f28d82;
   --diagnostics-warning: #e5b455;
   --diagnostics-info: #93b1c9;

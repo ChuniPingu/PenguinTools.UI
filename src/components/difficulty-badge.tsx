@@ -8,10 +8,13 @@ const sizeClassName = {
 } as const;
 
 const styleByDifficulty: Record<number, CSSProperties> = {
-  0: { backgroundColor: "var(--difficulty-basic)", color: "var(--difficulty-foreground)" },
-  1: { backgroundColor: "var(--difficulty-advanced)", color: "var(--difficulty-foreground)" },
-  2: { backgroundColor: "var(--difficulty-expert)", color: "var(--difficulty-foreground)" },
-  3: { backgroundColor: "var(--difficulty-master)", color: "var(--difficulty-foreground)" },
+  0: { backgroundColor: "var(--difficulty-basic)", color: "var(--difficulty-bright-foreground)" },
+  1: {
+    backgroundColor: "var(--difficulty-advanced)",
+    color: "var(--difficulty-bright-foreground)",
+  },
+  2: { backgroundColor: "var(--difficulty-expert)", color: "var(--difficulty-bright-foreground)" },
+  3: { backgroundColor: "var(--difficulty-master)", color: "var(--difficulty-master-foreground)" },
   4: { backgroundColor: "var(--difficulty-ultima)", color: "var(--difficulty-foreground)" },
   5: {
     backgroundColor: "var(--difficulty-worlds-end)",

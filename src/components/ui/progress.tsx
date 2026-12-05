@@ -40,7 +40,7 @@ function ProgressIndicator({ className, ...props }: Readonly<ProgressPrimitive.I
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("h-full bg-primary transition-all", className)}
+      className={cn("h-full bg-brand-indicator transition-all", className)}
       {...props}
     />
   );
