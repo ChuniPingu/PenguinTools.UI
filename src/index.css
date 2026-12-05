@@ -156,8 +156,9 @@
   --difficulty-advanced: #774900;
   --difficulty-expert: #a42026;
   --difficulty-master: #762399;
-  --difficulty-ultima: #90224f;
-  --difficulty-worlds-end: #211f1a;
+  --difficulty-ultima: #fc305c;
+  --difficulty-worlds-end: #3b7582;
+  --difficulty-worlds-end-text: #17333d;
   --diagnostic-red: #b42318;
   --diagnostic-yellow: #ca8a04;
   --diagnostic-blue: #1d4ed8;
@@ -210,8 +211,8 @@
   --difficulty-advanced: #ffc268;
   --difficulty-expert: #ff9691;
   --difficulty-master: #e1a4fc;
-  --difficulty-ultima: #ffa6c9;
-  --difficulty-worlds-end: #f4f1e8;
+  --difficulty-worlds-end: #9cdae7;
+  --difficulty-worlds-end-text: #f4faff;
   --diagnostic-red: #f97066;
   --diagnostic-yellow: #fac515;
   --diagnostic-blue: #53b1fd;
@@ -219,6 +220,7 @@
 }
 
 .difficulty-badge {
+  min-height: calc(1rem + 2px);
   color: var(--difficulty-color);
   background-color: var(--card);
   background-color: color-mix(in srgb, var(--difficulty-color) 10%, var(--card));
@@ -226,10 +228,39 @@
   border-color: color-mix(in srgb, var(--difficulty-color) 55%, var(--card));
 }
 
+@supports (text-box: trim-both cap alphabetic) {
+  .difficulty-badge-label {
+    /* Leave room for glyphs that extend beyond the cap-height box. */
+    padding-block: 0.167em;
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+.difficulty-badge[data-difficulty-style="ultima"] {
+  color: #f8f4f6;
+  background-color: #180c10;
+  background-image: linear-gradient(125deg in srgb, #180c10, #300e18 48%, #100c0e);
+  border-color: var(--difficulty-color);
+}
+
+.difficulty-badge[data-difficulty-style="worlds-end"] {
+  color: var(--difficulty-worlds-end-text);
+  background-color: var(--card);
+  background-image: linear-gradient(
+    125deg in srgb,
+    color-mix(in srgb, #74e4f2 30%, var(--card)),
+    color-mix(in srgb, #f6a6e4 30%, var(--card)) 34%,
+    color-mix(in srgb, #ffec92 30%, var(--card)) 68%,
+    color-mix(in srgb, #88eeae 30%, var(--card))
+  );
+  border-color: var(--difficulty-color);
+}
+
 @media (forced-colors: active) {
-  .difficulty-badge {
+  .difficulty-badge,
+  .difficulty-badge[data-difficulty-style] {
     color: CanvasText;
-    background-color: Canvas;
+    background: Canvas;
     border-color: CanvasText;
   }
 

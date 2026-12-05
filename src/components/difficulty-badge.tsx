@@ -8,13 +8,15 @@ const sizeClassName = {
 } as const;
 
 // Uses the PenguinTools difficulty IDs.
-const colorByDifficulty: Partial<Record<number, string>> = {
-  0: "var(--difficulty-basic)",
-  1: "var(--difficulty-advanced)",
-  2: "var(--difficulty-expert)",
-  3: "var(--difficulty-master)",
-  4: "var(--difficulty-ultima)",
-  5: "var(--difficulty-worlds-end)",
+const appearanceByDifficulty: Partial<
+  Record<number, { color: string; badgeStyle?: "ultima" | "worlds-end" }>
+> = {
+  0: { color: "var(--difficulty-basic)" },
+  1: { color: "var(--difficulty-advanced)" },
+  2: { color: "var(--difficulty-expert)" },
+  3: { color: "var(--difficulty-master)" },
+  4: { color: "var(--difficulty-ultima)", badgeStyle: "ultima" },
+  5: { color: "var(--difficulty-worlds-end)", badgeStyle: "worlds-end" },
 };
 
 type DifficultyBadgeSize = keyof typeof sizeClassName;
@@ -34,18 +36,20 @@ export function DifficultyBadge({
   children,
   ...props
 }: DifficultyBadgeProps) {
+  const appearance = appearanceByDifficulty[difficulty];
   const difficultyStyle: CSSProperties & { "--difficulty-color": string } = {
-    "--difficulty-color": colorByDifficulty[difficulty] ?? "var(--muted-foreground)",
+    "--difficulty-color": appearance?.color ?? "var(--muted-foreground)",
     ...style,
   };
 
   return (
     <Badge
       className={cn("difficulty-badge", sizeClassName[size], className)}
+      data-difficulty-style={appearance?.badgeStyle}
       style={difficultyStyle}
       {...props}
     >
-      {children}
+      <span className="difficulty-badge-label min-w-0 truncate">{children}</span>
     </Badge>
   );
 }
