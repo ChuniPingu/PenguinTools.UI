@@ -11,7 +11,7 @@ export function DocFiles({
     <div
       data-not-typeset
       className={cn(
-        "my-4 border border-border bg-card p-2 font-mono text-xs text-foreground",
+        "my-4 overflow-x-auto border border-border bg-card p-2 font-mono text-xs text-foreground",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function DocFolder({
 
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
-      <CollapsibleTrigger className="flex w-full items-center gap-1.5 px-2 py-1 text-left transition-colors hover:bg-muted/70">
+      <CollapsibleTrigger className="flex w-full min-w-0 items-center gap-1.5 px-2 py-1 text-left transition-colors hover:bg-muted/70">
         <ChevronRightIcon
           className={cn(
             "size-3.5 shrink-0 text-muted-foreground transition-transform",
@@ -48,9 +48,9 @@ export function DocFolder({
         ) : (
           <FolderIcon className="size-3.5 shrink-0 text-link" aria-hidden="true" />
         )}
-        <span className="font-medium">{name}</span>
+        <span className="shrink-0 font-medium">{name}</span>
         {comment ? (
-          <span className="ml-2 truncate font-sans text-[11px] text-muted-foreground">
+          <span className="ml-2 min-w-0 truncate font-sans text-[11px] text-muted-foreground">
             {comment}
           </span>
         ) : null}
@@ -70,11 +70,13 @@ export function DocFile({
   comment?: string;
 }>) {
   return (
-    <div className="flex items-center gap-1.5 px-2 py-1 pl-7">
+    <div className="flex min-w-0 items-center gap-1.5 px-2 py-1 pl-7">
       <FileIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      <span>{name}</span>
+      <span className="shrink-0">{name}</span>
       {comment ? (
-        <span className="ml-2 truncate font-sans text-[11px] text-muted-foreground">{comment}</span>
+        <span className="ml-2 min-w-0 truncate font-sans text-[11px] text-muted-foreground">
+          {comment}
+        </span>
       ) : null}
     </div>
   );

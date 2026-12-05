@@ -44,6 +44,15 @@
   color: var(--foreground);
 }
 
+.typeset-docs .typeset-scroll {
+  max-width: 100%;
+}
+
+.typeset-docs .typeset-scroll table {
+  width: 100%;
+  max-width: none;
+}
+
 .doc-steps {
   counter-reset: doc-step;
 }

@@ -20,7 +20,7 @@ export function DocStep({
   children: ReactNode;
 }>) {
   return (
-    <div className="doc-step relative">
+    <div className="doc-step relative min-w-0">
       <span
         data-not-typeset
         aria-hidden="true"
@@ -31,7 +31,7 @@ export function DocStep({
           {title}
         </h3>
       ) : null}
-      <div className="[&>:first-child]:mt-0">{children}</div>
+      <div className="min-w-0 [&>:first-child]:mt-0">{children}</div>
     </div>
   );
 }

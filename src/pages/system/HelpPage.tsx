@@ -65,7 +65,7 @@ function HelpChapterNav({
             </Link>
 
             {isActive && h2Items.length > 0 ? (
-              <div className="ml-3 space-y-0.5 border-l border-border/70 py-0.5 pl-2.5 xl:hidden">
+              <div className="ml-3 space-y-0.5 border-l border-border/70 py-0.5 pl-2.5 @5xl:hidden">
                 {h2Items.map((heading) => (
                   <button
                     key={heading.id}
@@ -108,38 +108,36 @@ function HelpOnThisPage({
   return (
     <aside
       aria-label={t("ui.help.page.onThisPage")}
-      className="hidden w-48 shrink-0 flex-col bg-background xl:flex"
+      className="no-scrollbar sticky top-0 hidden max-h-[calc(100dvh-5rem)] w-48 shrink-0 flex-col overflow-y-auto bg-background pr-2 @5xl:flex"
     >
       <div className="flex items-center gap-1.5 px-4 pt-7 pb-2 text-[11px] font-medium text-muted-foreground select-none">
         <ListIcon className="size-3.5" aria-hidden="true" />
         <span>{t("ui.help.page.onThisPage")}</span>
       </div>
-      <ScrollArea className="min-h-0 flex-1">
-        <nav className="px-4 pb-6">
-          <ul className="space-y-1 border-l border-border/70">
-            {toc.map((item) => {
-              const isActive = activeHeadingId === item.id;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectHeading(item.id)}
-                    className={cn(
-                      "-ml-px block w-full border-l-2 py-1 pr-2 text-left text-xs leading-snug transition-colors",
-                      item.depth >= 3 ? "pl-4" : "pl-2.5",
-                      isActive
-                        ? "border-brand-indicator font-medium text-foreground"
-                        : "border-transparent text-muted-foreground/85 hover:border-foreground/25 hover:text-foreground",
-                    )}
-                  >
-                    {item.value}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </ScrollArea>
+      <nav className="px-4 pb-6">
+        <ul className="space-y-1 border-l border-border/70">
+          {toc.map((item) => {
+            const isActive = activeHeadingId === item.id;
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => onSelectHeading(item.id)}
+                  className={cn(
+                    "-ml-px block w-full border-l-2 py-1 pr-2 text-left text-xs leading-snug transition-colors",
+                    item.depth >= 3 ? "pl-4" : "pl-2.5",
+                    isActive
+                      ? "border-brand-indicator font-medium text-foreground"
+                      : "border-transparent text-muted-foreground/85 hover:border-foreground/25 hover:text-foreground",
+                  )}
+                >
+                  {item.value}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </aside>
   );
 }
@@ -241,8 +239,8 @@ function HelpPageContent({ topic }: Readonly<{ topic: HelpTopicId }>) {
   }, [doc.id, doc.toc]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b bg-muted/35 px-4 py-2 lg:hidden">
+    <div className="@container flex h-full min-h-0 min-w-0 flex-col">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b bg-muted/35 px-4 py-2 @3xl:hidden">
         <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
           <SheetTrigger
             render={
@@ -262,7 +260,7 @@ function HelpPageContent({ topic }: Readonly<{ topic: HelpTopicId }>) {
                 {t("ui.help.page.chaptersAriaLabel")}
               </SheetDescription>
             </SheetHeader>
-            <ScrollArea className="min-h-0 flex-1">
+            <ScrollArea className="min-h-0 flex-1" contentClassName="w-full min-w-0!">
               <HelpChapterNav
                 docs={docs}
                 activeId={doc.id}
@@ -276,9 +274,9 @@ function HelpPageContent({ topic }: Readonly<{ topic: HelpTopicId }>) {
         <span className="truncate text-xs font-medium text-muted-foreground">{doc.shortTitle}</span>
       </div>
 
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        <aside className="hidden w-48 shrink-0 flex-col border-r border-border/70 bg-muted/15 lg:flex">
-          <ScrollArea className="min-h-0 flex-1">
+      <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
+        <aside className="hidden w-48 shrink-0 flex-col border-r border-border/70 bg-muted/15 @3xl:flex">
+          <ScrollArea className="min-h-0 flex-1" contentClassName="w-full min-w-0!">
             <HelpChapterNav
               docs={docs}
               activeId={doc.id}
@@ -288,63 +286,71 @@ function HelpPageContent({ topic }: Readonly<{ topic: HelpTopicId }>) {
           </ScrollArea>
         </aside>
 
-        <ScrollArea viewportRef={viewportRef} className="min-h-0 flex-1">
-          <main className="mx-auto w-full max-w-[56rem] px-6 py-8 sm:px-10 lg:px-12">
-            <header className="mb-7 border-b border-border/70 pb-5">
-              <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
-                {doc.title}
-              </h1>
-              {doc.description ? (
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {doc.description}
-                </p>
-              ) : null}
-            </header>
+        <ScrollArea
+          viewportRef={viewportRef}
+          className="min-h-0 min-w-0 flex-1"
+          contentClassName="w-full min-w-0!"
+        >
+          <div className="flex w-full min-w-0 items-start">
+            <div className="min-w-0 flex-1">
+              <main className="mx-auto w-full max-w-[56rem] px-5 py-7 @md:px-8 @2xl:px-12 @2xl:py-8">
+                <header className="mb-7 border-b border-border/70 pb-5">
+                  <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
+                    {doc.title}
+                  </h1>
+                  {doc.description ? (
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {doc.description}
+                    </p>
+                  ) : null}
+                </header>
 
-            <article className="typeset typeset-docs">
-              <HelpMdxArticle Component={doc.Component} />
-            </article>
+                <article className="typeset typeset-docs min-w-0">
+                  <HelpMdxArticle Component={doc.Component} />
+                </article>
 
-            <nav
-              aria-label={t("ui.help.page.paginationAriaLabel")}
-              className="mt-10 grid gap-3 border-t border-border pt-6 sm:grid-cols-2"
-            >
-              {previous ? (
-                <Link
-                  to={helpPagePath(previous.id)}
-                  className="group flex flex-col gap-1 border border-border bg-card px-4 py-3 text-left transition-colors hover:border-foreground/30 hover:bg-muted/40"
+                <nav
+                  aria-label={t("ui.help.page.paginationAriaLabel")}
+                  className="mt-10 grid gap-3 border-t border-border pt-6 sm:grid-cols-2"
                 >
-                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                    <ArrowLeftIcon className="size-3 transition-transform group-hover:-translate-x-0.5" />
-                    {t("ui.help.page.previous")}
-                  </span>
-                  <span className="text-sm font-medium text-foreground">{previous.title}</span>
-                </Link>
-              ) : (
-                <div className="hidden sm:block" />
-              )}
+                  {previous ? (
+                    <Link
+                      to={helpPagePath(previous.id)}
+                      className="group flex min-w-0 flex-col gap-1 border border-border bg-card px-4 py-3 text-left transition-colors hover:border-foreground/30 hover:bg-muted/40"
+                    >
+                      <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                        <ArrowLeftIcon className="size-3 transition-transform group-hover:-translate-x-0.5" />
+                        {t("ui.help.page.previous")}
+                      </span>
+                      <span className="text-sm font-medium text-foreground">{previous.title}</span>
+                    </Link>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
 
-              {next ? (
-                <Link
-                  to={helpPagePath(next.id)}
-                  className="group flex flex-col items-end gap-1 border border-border bg-card px-4 py-3 text-right transition-colors hover:border-foreground/30 hover:bg-muted/40"
-                >
-                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                    {t("ui.help.page.next")}
-                    <ArrowRightIcon className="size-3 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                  <span className="text-sm font-medium text-foreground">{next.title}</span>
-                </Link>
-              ) : null}
-            </nav>
-          </main>
+                  {next ? (
+                    <Link
+                      to={helpPagePath(next.id)}
+                      className="group flex min-w-0 flex-col items-end gap-1 border border-border bg-card px-4 py-3 text-right transition-colors hover:border-foreground/30 hover:bg-muted/40"
+                    >
+                      <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                        {t("ui.help.page.next")}
+                        <ArrowRightIcon className="size-3 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      <span className="text-sm font-medium text-foreground">{next.title}</span>
+                    </Link>
+                  ) : null}
+                </nav>
+              </main>
+            </div>
+
+            <HelpOnThisPage
+              toc={doc.toc}
+              activeHeadingId={activeHeadingId}
+              onSelectHeading={scrollToHeading}
+            />
+          </div>
         </ScrollArea>
-
-        <HelpOnThisPage
-          toc={doc.toc}
-          activeHeadingId={activeHeadingId}
-          onSelectHeading={scrollToHeading}
-        />
       </div>
     </div>
   );
