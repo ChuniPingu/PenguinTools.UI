@@ -704,7 +704,7 @@ export const ALL_MESSAGE_DIAGNOSTICS: CliDiagnosticPayload[] = [
   },
   {
     severity: "Warning",
-    message: { key: "diag.warn.preview_later_than_120" },
+    message: { key: "diag.warn.preview_later_than_180" },
     path: "charts/sample.ugc",
     line: 8,
     time: 101,
