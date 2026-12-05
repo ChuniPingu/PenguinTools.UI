@@ -253,10 +253,11 @@
       "description": "此谱面是否被标记为基准谱面。曲目共用信息（曲名、流派、封面、音源等）会从基准谱面读取；未标记时默认使用最高难度。"
     },
     "optionName": {
-      "description": "输出 Option 文件夹的名称，须为以字母 A 开头的 1 至 4 个字符（例如 A001、AFOA）。"
+      "description": "输出 Option 文件夹的名称，须为以字母 A 开头的 1 至 4 个字符（例如 A001、A1）。"
     },
     "batchSize": {
-      "description": "同时转换的曲目数量上限。填写 -1 时由程序自动安排。"
+      "description": "同时转换的曲目数量上限。留空时由程序自动安排。",
+      "placeholder": "自动"
     },
     "ignoreCache": {
       "description": "开启后，即使文件均未改动，也会强制重新转换封面、背景和音源。"

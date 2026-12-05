@@ -134,6 +134,7 @@ export function OptionSettings({
             id="batch-size"
             className="w-28"
             value={batchSize}
+            placeholder={t("ui.properties.batchSize.placeholder")}
             onChange={(event) => patchOption({ batchSize: event.target.value })}
           />
         </PropertyRow>

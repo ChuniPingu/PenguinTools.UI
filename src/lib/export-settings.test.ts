@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { isValidOptionName, optionBuildCanExecute } from "@/lib/export-settings";
+import {
+  formatBatchSizeInput,
+  isValidOptionName,
+  optionBuildCanExecute,
+  parseBatchSizeInput,
+} from "@/lib/export-settings";
 import { DEFAULT_EXPORT_SETTINGS } from "@/stores/tool-page-store";
 
 describe("isValidOptionName", () => {
@@ -52,5 +57,30 @@ describe("optionBuildCanExecute", () => {
         overrideChartGenre: false,
       }),
     ).toBe(true);
+  });
+});
+
+describe("parseBatchSizeInput", () => {
+  it("maps blank input to automatic (-1) and accepts positive integers", () => {
+    expect(parseBatchSizeInput("")).toBe(-1);
+    expect(parseBatchSizeInput("   ")).toBe(-1);
+    expect(parseBatchSizeInput("1")).toBe(1);
+    expect(parseBatchSizeInput("8")).toBe(8);
+    expect(parseBatchSizeInput(" 16 ")).toBe(16);
+  });
+
+  it("rejects zero, negative, and non-integer values", () => {
+    expect(parseBatchSizeInput("0")).toBeNull();
+    expect(parseBatchSizeInput("-1")).toBeNull();
+    expect(parseBatchSizeInput("1.5")).toBeNull();
+    expect(parseBatchSizeInput("abc")).toBeNull();
+  });
+});
+
+describe("formatBatchSizeInput", () => {
+  it("formats -1 as blank and positive integers as strings", () => {
+    expect(formatBatchSizeInput(-1)).toBe("");
+    expect(formatBatchSizeInput(8)).toBe("8");
+    expect(formatBatchSizeInput(1)).toBe("1");
   });
 });

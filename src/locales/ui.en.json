@@ -256,7 +256,8 @@
       "description": "The output Option folder name. Use 1 to 4 characters starting with A, for example A001."
     },
     "batchSize": {
-      "description": "The maximum number of songs converted at once. Enter -1 to let the program choose automatically."
+      "description": "The maximum number of songs converted at once. Leave blank to let the program choose automatically.",
+      "placeholder": "Auto"
     },
     "ignoreCache": {
       "description": "When enabled, jacket, background, and audio are always reconverted, even if the files have not changed."

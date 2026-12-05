@@ -20,3 +20,17 @@ export function isValidOptionName(value: string): boolean {
     !trimmed.endsWith(".")
   );
 }
+
+/** Parses the UI batch size field; blank means automatic parallelism (`-1`). */
+export function parseBatchSizeInput(value: string): number | null {
+  const trimmed = value.trim();
+  if (trimmed === "") return -1;
+  if (!/^\d+$/.test(trimmed)) return null;
+  const parsed = Number(trimmed);
+  return Number.isSafeInteger(parsed) && parsed >= 1 ? parsed : null;
+}
+
+/** Formats a backend batch size (`-1` for automatic) for the UI input. */
+export function formatBatchSizeInput(value: number): string {
+  return value === -1 ? "" : String(value);
+}

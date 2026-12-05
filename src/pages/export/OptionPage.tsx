@@ -20,7 +20,12 @@ import { pickOutputFolder } from "@/lib/file-picker";
 import { getDirectory } from "@/lib/paths";
 import { formatUnsignedIntegerString } from "@/lib/cli-json";
 import { collectOptionChartFilePaths, parseOptionScanData } from "@/lib/cli-results";
-import { isValidOptionName, optionBuildCanExecute } from "@/lib/export-settings";
+import {
+  formatBatchSizeInput,
+  isValidOptionName,
+  optionBuildCanExecute,
+  parseBatchSizeInput,
+} from "@/lib/export-settings";
 import { useToolPageStore } from "@/stores/tool-page-store";
 
 export function OptionPage() {
@@ -66,9 +71,9 @@ export function OptionPage() {
   const setScanPreviewOpen = (scanPreviewOpen: boolean) => patchOption({ scanPreviewOpen });
 
   const canRun = optionPath.trim().length > 0;
+  const parsedBatchSize = parseBatchSizeInput(batchSize);
   const settingsValid =
-    isInteger(batchSize, -1) &&
-    Number(batchSize) !== 0 &&
+    parsedBatchSize !== null &&
     isUnsignedInteger(selectedReleaseTagId) &&
     (!exportSettings.customReleaseTagXml || isUnsignedInteger(customReleaseTagId)) &&
     isUnsignedInteger(selectedGenreId) &&
@@ -95,7 +100,7 @@ export function OptionPage() {
     saveConfig: true,
     ...exportSettings,
     chartFileDiscovery,
-    batchSize: Number(batchSize),
+    batchSize: parsedBatchSize ?? undefined,
     hcaKey,
     ignoreCache,
     selectedReleaseTagId: Number(selectedReleaseTagId),
@@ -138,7 +143,7 @@ export function OptionPage() {
               chartFileDiscovery: serializeChartFileDiscovery(
                 normalizeChartFileDiscovery(config.chartFileDiscovery),
               ),
-              batchSize: String(config.batchSize),
+              batchSize: formatBatchSizeInput(config.batchSize),
               hcaKey: formatUnsignedIntegerString(config.hcaEncryptionKey),
               selectedReleaseTagId: String(config.selectedReleaseTagId ?? 99),
               customReleaseTagId: String(config.customReleaseTagId ?? 99),
@@ -184,11 +189,12 @@ export function OptionPage() {
       )
         return;
       const optionState = useToolPageStore.getState().option;
+      const scanBatchSize = parseBatchSizeInput(optionState.batchSize);
       const settings = preferFolderConfig
         ? {}
         : {
             chartFileDiscovery: optionState.chartFileDiscovery,
-            batchSize: Number(optionState.batchSize),
+            ...(scanBatchSize !== null ? { batchSize: scanBatchSize } : {}),
           };
       const onResult = (response: Parameters<typeof parseOptionScanData>[0]) => {
         if (useToolPageStore.getState().option.optionPath.trim() !== trimmedPath) return;
@@ -315,10 +321,6 @@ export function OptionPage() {
       />
     </ToolPageShell>
   );
-}
-
-function isInteger(value: string, minimum: number): boolean {
-  return /^-?\d+$/.test(value.trim()) && Number(value) >= minimum;
 }
 
 function isUnsignedInteger(value: string): boolean {
