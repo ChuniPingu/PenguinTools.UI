@@ -1,0 +1,106 @@
+---
+title: 制作并导出自己的曲包
+shortTitle: 导出曲包
+order: 1
+---
+
+「导出曲包」可将 UMIGURI 谱面连同音源、封面和背景一键打包为 CHUNITHM 可以加载的 Option。
+
+## 准备谱面与目录
+
+<Steps>
+  <Step title="填写属性">
+    1. 在 Margrete 中打开「Edit chart property」→「Basic Info」，填写正整数 `Song ID`（建议用 **5000–7999** 或 **10000 以上**，避开官方歌曲与 WORLD'S END）。
+
+    2. 填好标题、曲师、定数及音源、封面、背景等文件。
+        - `Title (Reading)` 通常填写字母或片假名，留空时会自动生成排序名。
+        - 需要使用游戏内置背景、轨道线或自定义挡板时，见 [`#meta` 指令手册](/help/meta)。
+
+    ![Margrete Basic Info 中的 Song ID](/help/song-id.png "在「Basic Info」中设置纯数字 Song ID")
+
+  </Step>
+
+  <Step title="整理谱面文件夹">
+    将各首曲目的谱面文件夹放进同一个总目录（支持多层子目录，工具会递归扫描）：
+
+    <Files>
+      <Folder name="charts" comment="在「导出曲包」选择此目录">
+        <Folder name="song-6001">
+          <File name="master.mgxc" comment="Song ID 为 6001" />
+          <File name="expert.mgxc" comment="同曲目不同难度需填写相同 Song ID" />
+          <File name="audio.wav" comment="推荐 48 kHz WAV / FLAC" />
+          <File name="jacket.png" />
+        </Folder>
+        <Folder name="worlds-end-6002">
+          <File name="we.mgxc" comment="WORLD'S END 需使用独立 Song ID" />
+          <File name="audio.ogg" />
+          <File name="jacket.jpg" />
+        </Folder>
+        <File name="options.json" comment="保存配置或导出后由工具自动生成" />
+      </Folder>
+    </Files>
+
+  </Step>
+
+  <Step title="扫描并导出">
+    在「导出曲包」选择该目录，填写以字母 `A` 开头的 1–4 字符 Option 名称（如 `A001`、`A1`），检查无误后点击「转换」即可导出。
+  </Step>
+</Steps>
+
+## 多难度合并规则
+
+- **同 Song ID 自动合并**：曲目共用信息（曲名、封面、音源、背景等）取自**基准难度**。
+- **基准难度选择**：可在「Comments」中添加 [`#meta main true`](/help/meta#meta-main--指定基准难度) 指定，未标记时默认取最高难度。
+- **格式优先级**：同一曲目与难度存在多种格式时，按「谱面格式」顺序取靠前者（默认 `mgxc → ugc`）。
+
+<Callout type="warn" title="WORLD'S END 必须使用独立 Song ID">
+  与普通难度共用 Song ID 会导致其他难度从游戏选曲界面消失，请单独分配 Song ID。
+</Callout>
+
+## 关键设置速查
+
+| 设置                  | 要点                                                                      |
+| --------------------- | ------------------------------------------------------------------------- |
+| **Option 名称**       | 须以字母 `A` 开头、长度 1–4 个字符（如 `A001`、`A1`），否则游戏不会加载。 |
+| **Event.xml**         | 包含 ULTIMA 或 WORLD'S END 时开启，自动生成解锁事件。                     |
+| **ReleaseTag / 流派** | 控制版本与流派分类。                                                      |
+
+## 输出结构与放入游戏
+
+导出后会在目标路径生成 `<Option 名称>` 文件夹，将其直接放入游戏数据对应的 `option` 目录即可：
+
+<Files>
+  <Folder name="A001">
+    <Folder name="music">
+      <Folder name="music6001">
+        <File name="Music.xml" />
+        <File name="6001_03.c2s" comment="谱面" />
+        <File name="CHU_UI_Jacket_6001.dds" comment="封面" />
+      </Folder>
+    </Folder>
+    <Folder name="cueFile" comment="音源">
+      <Folder name="cueFile6001">
+        <File name="CueFile.xml" />
+        <File name="music6001.acb" />
+        <File name="music6001.awb" />
+      </Folder>
+    </Folder>
+    <Folder name="stage" defaultOpen={false} comment="自定义背景时生成">
+      <File name="Stage.xml / st_*.afb / nf_*.afb" />
+    </Folder>
+    <Folder
+      name="event"
+      defaultOpen={false}
+      comment="开启 Event.xml 且含 ULTIMA / WORLD'S END 时生成"
+    >
+      <File name="Event.xml" />
+    </Folder>
+    <Folder name="releaseTag" defaultOpen={false} comment="自定义版本分类时生成">
+      <File name="ReleaseTag.xml" />
+    </Folder>
+    <Folder name="ddsFieldWall" defaultOpen={false} comment="使用 #meta wall 时生成">
+      <File name="DDSFieldWall.xml / *.dds" />
+    </Folder>
+    <File name="wallbind.json" comment="使用 #meta wall 时生成" />
+  </Folder>
+</Files>

@@ -1,0 +1,48 @@
+---
+title: 时间轴 (TIL) 与变速转换机制
+shortTitle: TIL 与变速
+order: 3
+---
+
+## 转换原理与基准时间轴
+
+- **`TIL` → `SLP` + `SLA`**：企鹅工具箱会将 TIL 转为 C2S 的 `SLP`（流速指令）与 `SLA`（矩形变速区域），并自动合并优化区域。
+- **基准时间轴（`MainTil`）**：决定游戏内**小节线**的下落速度。
+
+![Margrete 中的基准时间轴设置](/help/main-til.png "在「Basic Info」→「Chart」中设置 Base timeline")
+
+## 对长条节点单独修改时间轴
+
+1. 在 Margrete 中按住 `Ctrl + 左键` 选中需要调整的长条节点。
+2. 在 `Edit` 菜单执行 **Move Selected Notes to Current Timeline**。
+
+时间轴只影响各节点的滚动速度，连线形状由相邻节点共同决定：
+
+<div data-not-typeset className="my-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+  <figure className="space-y-1.5">
+    <Screenshot
+      src="/help/slide-node-til.png"
+      alt="在 Margrete 中将长条中间节点移至高倍速时间轴"
+      className="h-52 border-border/70 bg-muted/25 object-contain object-center"
+    />
+    <figcaption className="text-center text-xs text-muted-foreground">
+      谱面编辑：仅中间节点位于高速时间轴（首尾节点留在原时间轴）
+    </figcaption>
+  </figure>
+  <figure className="space-y-1.5">
+    <Screenshot
+      src="/help/slide-node-til-preview.webp"
+      alt="游戏内长条中间节点按高速时间轴拉伸的效果"
+      className="h-52 border-border/70 bg-muted/25 object-contain object-center"
+    />
+    <figcaption className="text-center text-xs text-muted-foreground">
+      实际效果：中间节点处于更远处，长条连线随节点位置拉伸变形
+    </figcaption>
+  </figure>
+</div>
+
+## 重叠音符兼容规则
+
+C2S 中重叠的 `SLA` 遵循**编号越大优先级越高**的规则。企鹅工具箱对三种重叠的处理如下：
+
+<TilOverlapDiagram />

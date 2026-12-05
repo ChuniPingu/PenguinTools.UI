@@ -1,0 +1,151 @@
+---
+title: "#meta 注释指令手册"
+shortTitle: "#meta 指令"
+order: 2
+---
+
+部分本家曲目属性（如游戏内置背景、轨道线颜色、流派、自定义挡板等）无法直接通过 `mgxc` / `ugc` 格式本身表达。你可以在 Margrete 的注释（Comments）栏中编写 `#meta` 指令，导出 Option 时工具会自动写入对应的游戏数据。
+
+## 指令速查
+
+| 分类 | 指令        | 语法                                          | 用途                                         |
+| ---- | ----------- | --------------------------------------------- | -------------------------------------------- |
+| 常用 | `stage`     | `#meta stage <StringID>`                      | 指定游戏内置背景                             |
+| 常用 | `fline`     | `#meta fline <StringID>`                      | 设置轨道线颜色（仅使用自定义背景时生效）     |
+| 常用 | `genre`     | `#meta genre <StringID>`                      | 设置曲目流派                                 |
+| 常用 | `wetag`     | `#meta wetag <StringID>`                      | 设置 WORLD'S END 标签                        |
+| 常用 | `main`      | `#meta main [true\|false]`                    | 指定同一曲目多难度合并时的基准谱面           |
+| 常用 | `date`      | `#meta date <yyyyMMdd>`                       | 设置曲目发布日期（8 位数字 `yyyyMMdd`）      |
+| 进阶 | `ignore`    | `#meta ignore [true\|false]`                  | 批量扫描时跳过此谱面                         |
+| 进阶 | `bg`        | `#meta bg <图片路径>`                         | 指定自定义背景图片（覆盖基本属性与 `stage`） |
+| 进阶 | `bg_offset` | `#meta bg_offset <整数>`                      | 调整自定义背景的竖直偏移（默认 `160`）       |
+| 进阶 | `nf_color`  | `#meta nf_color <auto\|default\|颜色1 颜色2>` | 设置轨道底面配色（仅使用自定义背景时生效）   |
+| 进阶 | `wall`      | `#meta wall <路径> [normal\|wide] [ID]`       | 生成自定义轨道挡板（需 `wallbind`）          |
+
+## 写法与素材库联动
+
+在 Margrete 中打开「Edit chart property」→ 切换到「Comments」选项卡，每行写一条指令：
+
+![Margrete Comments 选项卡示例](/help/chart-comments.png "在 Edit chart property 的 Comments 选项卡中逐行添加 #meta 指令")
+
+- **指令名区分大小写**：统一使用小写 `#meta <名称>`
+  - 参数以空格分隔，路径或名称包含空格时请用英文双引号包起来。
+- **布尔参数**：支持 `true` / `false`、`1` / `0`、`yes` / `no`
+  - 其中 `main` 和 `ignore` 省略参数时默认为 `true`。
+- **`StringID` 参数**（用于 `stage`、`fline`、`genre`、`wetag`）：
+  - **传 1 个参数**：按 ID 或名称在素材库中查找对应条目（例如 `#meta stage 7101`、`#meta wetag 狂`）。
+  - **传 2 个参数**：直接指定自定义 ID 与显示名称，无需在素材库中预先存在（例如 `#meta genre 1000 "自制譜"`）。
+
+## 常用属性指令
+
+### `#meta stage` — 设置游戏内置背景
+
+```text
+#meta stage 7101
+```
+
+指定这首曲目在游戏中使用哪一个内置背景。启用后，工具不会再把谱面指定的背景文件导出为自定义背景。\
+如果同一份谱面里同时写了 `#meta bg`，则会以 `#meta bg` 指定的自定义背景为准。
+
+### `#meta fline` — 设置轨道线颜色
+
+```text
+#meta fline 1
+```
+
+设置游玩时的轨道判定线配色。该指令仅在使用**自定义背景**时生效。\
+如果使用游戏内置背景，轨道线会直接沿用该内置背景自身的设置。
+
+### `#meta genre` — 设置流派
+
+```text
+#meta genre 0
+```
+
+设置曲目在选曲界面中的流派分类。\
+使用时需要在「导出曲包」页面取消勾选**「忽略谱面已设置的流派」**。
+
+### `#meta wetag` — 设置 WORLD'S END 标签
+
+```text
+#meta wetag 狂
+```
+
+设置 WORLD'S END 难度显示的标签文字（例如「狂」「招」「光」等），既可以直接填写标签文字，也可以填写素材库中对应的 ID。
+
+### `#meta main` — 指定基准难度
+
+```text
+#meta main true
+```
+
+当同一首曲目包含多个难度（例如 EXPERT 和 MASTER）时，工具会按相同的 Song ID 将它们合并为一首曲目。\
+曲名、曲师、等共用信息只能取自其中一个难度 — 这个提供共用信息的谱面就是**基准谱面**。
+
+在希望作为基准的谱面中写入 `#meta main` 即可手动指定。\
+如果多个难度都写了该指令，工具会采用最先扫描到的那一份；如果所有难度都未标记，则默认以最高难度作为基准。
+
+### `#meta date` — 设置发布日期
+
+```text
+#meta date 20260721
+```
+
+自定义写入 `Music.xml` 的曲目发布日期，须为 8 位数字格式 `yyyyMMdd`（例如 `20260721` 表示 2026 年 7 月 21 日）。
+
+## 进阶与扩展指令
+
+### `#meta ignore` — 跳过此谱面
+
+```text
+#meta ignore
+```
+
+在「导出曲包」扫描目录时跳过当前谱面文件，不将其纳入导出列表。适合扫描目录里有临时草稿、测试版或备份谱面的情况。
+
+### `#meta bg` — 覆盖自定义背景图片
+
+```text
+#meta bg "images/custom bg.png"
+```
+
+手动指定自定义背景图片，相对路径以当前谱面文件所在目录为起点。\
+它的优先级最高，会同时覆盖属性中设置的背景图片以及 `#meta stage` 指令。
+
+### `#meta bg_offset` — 调整背景竖直偏移
+
+```text
+#meta bg_offset 160
+```
+
+调整自定义背景图在生成背景贴图时的竖直偏移量（单位为像素，默认 `160`）。
+
+### `#meta nf_color` — 设置轨道底面配色
+
+```text
+#meta nf_color auto
+#meta nf_color #370035 #303059
+#meta nf_color default
+```
+
+设置自定义背景下的轨道底面配色，仅在使用**自定义背景**时生效。未填写时默认使用中性灰配色：
+
+- **`auto`**：从最终生成的背景图中自动提取主色调。
+- **`<颜色1> <颜色2>`**：按顺序手动指定两个 RGB 颜色。
+- **`default`**：默认的中性灰配色（`#1E1E1E` 与 `#505050`）。
+
+### `#meta wall` — 生成自定义轨道挡板
+
+```text
+#meta wall "images/wall.png" wide
+#meta wall "images/wall.png" normal 1009978
+```
+
+- **路径**：支持相对路径（以当前谱面所在目录为起点）或绝对路径。
+- **宽度（可选）**：默认为 `wide`（Melodiniq 那种宽挡板），也可指定为 `normal`。
+- **挡板 ID（可选）**：省略时自动按 `1000000 + Song ID` 分配。
+
+<Callout type="warn" title="需要安装 wallbind 插件">
+  游戏本体默认不加载自定义挡板，需另行安装 [`wallbind`
+  插件](https://github.com/ChuniPingu/wallbind#install) 才能在游戏内正常显示。
+</Callout>

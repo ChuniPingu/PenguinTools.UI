@@ -1,0 +1,28 @@
+---
+title: 音频标准化与同步机制
+shortTitle: 音频与同步
+order: 4
+---
+
+## 格式建议
+
+制作与转换时优先使用 **`48 kHz` 的 `.wav`（或相对更小的无损 `.flac`、`.ogg`）**，可避免编码器延迟与比特率重采样带来的延迟误差。\
+常见格式如 `.m4a`、`.mp3` 也可直接读取并转换，但可能引入几毫秒至十几毫秒的轻微偏移。
+
+## 开头空白小节与手动偏移
+
+在 Margrete 中打开「Edit chart property」→「Basic Info」，将 `Insert a blank bar before the first measure` 设为 `Enabled` 后，谱面和音频开头会同步插入 1 个空白小节：
+
+![Margrete 中的开头空白小节设置](/help/insert-blank-measure.png "开启开头空白小节")
+
+- **小节偏移**：由开头**初始 BPM** 与**初始拍号**算出（如 120 BPM 下：`4/4` = `2.0s`，`3/4` = `1.5s`）。
+- **最终实际偏移** = `小节偏移`（开启时）+ `手动偏移`。
+
+## 选曲预览时间
+
+在「Basic Info」→「BGM」中展开 `BGM preview range`，填入 `Start` 与 `End`（单位为秒）：
+
+![Margrete 中的选曲预览区间设置](/help/bgm-preview-range.png "在「Basic Info」→「BGM」中设置 BGM preview range")
+
+- **自动对齐小节偏移**：按原音频的时间填写即可；如果开启了开头空白小节，导出时工具会**自动加上小节偏移**。
+- **建议预览开始时间 ≤ 120 秒**：晚于 120 秒可能导致选曲界面音频卡顿。

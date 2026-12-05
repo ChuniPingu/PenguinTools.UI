@@ -18,6 +18,8 @@ describe("convert file helpers", () => {
     expect(classifyConvertFile("song.c2s")).toBe("chart");
     expect(classifyConvertFile("jacket.WebP")).toBe("image");
     expect(classifyConvertFile("music.OGG")).toBe("audio");
+    expect(classifyConvertFile("music.m4a")).toBe("audio");
+    expect(classifyConvertFile("music.FLAC")).toBe("audio");
     expect(classifyConvertFile("notes.txt")).toBe("unknown");
   });
 

@@ -2,7 +2,7 @@ import { getBaseName, getStem, joinPath } from "@/lib/paths";
 
 export const CHART_EXTENSIONS = ["mgxc", "ugc", "c2s"] as const;
 export const IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "bmp", "webp"] as const;
-export const AUDIO_EXTENSIONS = ["wav", "ogg", "mp3"] as const;
+export const AUDIO_EXTENSIONS = ["wav", "flac", "ogg", "m4a", "mp3"] as const;
 
 export type ConvertFileKind = "chart" | "image" | "audio" | "unknown";
 

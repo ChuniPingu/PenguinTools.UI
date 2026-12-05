@@ -20,7 +20,7 @@ import { pickOutputFolder } from "@/lib/file-picker";
 import { getDirectory } from "@/lib/paths";
 import { formatUnsignedIntegerString } from "@/lib/cli-json";
 import { collectOptionChartFilePaths, parseOptionScanData } from "@/lib/cli-results";
-import { optionBuildCanExecute } from "@/lib/export-settings";
+import { isValidOptionName, optionBuildCanExecute } from "@/lib/export-settings";
 import { useToolPageStore } from "@/stores/tool-page-store";
 
 export function OptionPage() {
@@ -76,11 +76,13 @@ export function OptionPage() {
     isUnsignedInteger(ultimaEventId) &&
     isUnsignedInteger(weEventId) &&
     isUnsignedBigInteger(hcaKey);
+  const optionNameTrimmed = optionName.trim();
+  const optionNameValid = isValidOptionName(optionNameTrimmed);
   const canBuild =
     canRun &&
     settingsValid &&
     optionBuildCanExecute(exportSettings) &&
-    (configPath.trim().length > 0 || optionName.trim().length === 4);
+    (optionNameTrimmed.length > 0 ? optionNameValid : configPath.trim().length > 0);
 
   const chartCount = useMemo(
     () => books.reduce((count, book) => count + book.charts.length, 0),
@@ -88,7 +90,7 @@ export function OptionPage() {
   );
 
   const buildSettings = {
-    optionName: optionName.trim().length === 4 ? optionName.trim() : undefined,
+    optionName: optionNameValid ? optionNameTrimmed : undefined,
     configPath: configPath.trim() || undefined,
     saveConfig: true,
     ...exportSettings,

@@ -20,10 +20,40 @@
 .typeset-docs {
   --typeset-font-body: var(--font-sans);
   --typeset-font-heading: var(--font-sans);
-  --typeset-font-mono: var(--font-sans);
-  --typeset-size: 14px;
-  --typeset-leading: 1.6;
-  --typeset-flow: 1em;
+  --typeset-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
+  --typeset-size: 14.5px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1.15em;
+  color: color-mix(in oklab, var(--foreground) 84%, transparent);
+}
+
+.typeset-docs h2 {
+  margin-block-start: 2.2em;
+  padding-block-end: 0.35em;
+  border-block-end: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+}
+
+.typeset-docs h3 {
+  margin-block-start: 1.6em;
+}
+
+.typeset-docs strong,
+.typeset-docs code {
+  color: var(--foreground);
+}
+
+.doc-steps {
+  counter-reset: doc-step;
+}
+
+.doc-step {
+  counter-increment: doc-step;
+}
+
+.doc-step-marker::before {
+  content: counter(doc-step);
 }
 
 @custom-variant dark (&:is(.dark *));

@@ -10,9 +10,11 @@ import { ChartExtractPage } from "@/pages/extract/ChartExtractPage";
 import { AudioExtractPage } from "@/pages/extract/AudioExtractPage";
 import { StageExtractPage } from "@/pages/extract/StageExtractPage";
 import { AssetsPage } from "@/pages/system/AssetsPage";
+import { HelpPage } from "@/pages/system/HelpPage";
 import { MiscPage } from "@/pages/system/MiscPage";
 import { NotFoundPage } from "@/pages/system/NotFoundPage";
 import { RouteErrorPage } from "@/pages/system/RouteErrorPage";
+import { DEFAULT_HELP_TOPIC } from "@/lib/help-docs";
 
 export const router = createBrowserRouter([
   {
@@ -38,6 +40,13 @@ export const router = createBrowserRouter([
             children: [
               { index: true, element: <Navigate to="genre" replace /> },
               { path: ":tab", element: <AssetsPage /> },
+            ],
+          },
+          {
+            path: "help",
+            children: [
+              { index: true, element: <Navigate to={DEFAULT_HELP_TOPIC} replace /> },
+              { path: ":topic", element: <HelpPage /> },
             ],
           },
           { path: "misc", element: <MiscPage /> },

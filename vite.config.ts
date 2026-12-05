@@ -1,6 +1,13 @@
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import mdx from "@mdx-js/rollup";
+import rehypeExtractToc from "@stefanprobst/rehype-extract-toc";
+import rehypeExtractTocExport from "@stefanprobst/rehype-extract-toc/mdx";
+import rehypeSlug from "rehype-slug";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { defineConfig, lazyPlugins, type Plugin } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -48,7 +55,22 @@ export default defineConfig({
     ignorePatterns: ["dist/**", "src-tauri/**", "external/**", "node_modules/**"],
     sortPackageJson: true,
   },
-  plugins: lazyPlugins(() => [react(), tailwindcss(), i18nHmrPlugin()]),
+  plugins: lazyPlugins(() => [
+    {
+      enforce: "pre",
+      ...mdx({
+        remarkPlugins: [
+          remarkFrontmatter,
+          [remarkMdxFrontmatter, { name: "frontmatter" }],
+          remarkGfm,
+        ],
+        rehypePlugins: [rehypeSlug, rehypeExtractToc, [rehypeExtractTocExport, { name: "toc" }]],
+      }),
+    },
+    react(),
+    tailwindcss(),
+    i18nHmrPlugin(),
+  ]),
   resolve: {
     alias: {
       "@": path.resolve(rootDir, "./src"),

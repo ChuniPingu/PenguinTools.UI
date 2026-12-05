@@ -104,7 +104,7 @@ export const IMAGE_FILE_FILTERS: FileFilter[] = [
   filter("ui.filePicker.filters.image", ["png", "jpg", "jpeg", "bmp", "webp"]),
 ];
 export const AUDIO_FILE_FILTERS: FileFilter[] = [
-  filter("ui.filePicker.filters.audio", ["wav", "ogg", "mp3"]),
+  filter("ui.filePicker.filters.audio", ["wav", "flac", "ogg", "m4a", "mp3"]),
 ];
 export const AUDIO_SOURCE_FILTERS: FileFilter[] = [...AUDIO_FILE_FILTERS, ...CHART_SOURCE_FILTERS];
 export const IMAGE_SOURCE_FILTERS: FileFilter[] = [...IMAGE_FILE_FILTERS, ...CHART_SOURCE_FILTERS];

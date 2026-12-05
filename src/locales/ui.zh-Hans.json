@@ -122,6 +122,7 @@
       "extractAudio": "提取音源",
       "extractStage": "提取背景",
       "assets": "素材库",
+      "help": "使用帮助",
       "misc": "设置"
     }
   },
@@ -252,7 +253,7 @@
       "description": "此谱面是否被标记为基准谱面。曲目共用信息（曲名、流派、封面、音源等）会从基准谱面读取；未标记时默认使用最高难度。"
     },
     "optionName": {
-      "description": "输出 Option 文件夹的名称，须为四个字符（例如 AFOA）。"
+      "description": "输出 Option 文件夹的名称，须为以字母 A 开头的 1 至 4 个字符（例如 A001、AFOA）。"
     },
     "batchSize": {
       "description": "同时转换的曲目数量上限。填写 -1 时由程序自动安排。"
@@ -343,10 +344,23 @@
       },
       "hints": {
         "date": "请以 yyyyMMdd 格式输入八位日期（例如 20260721）",
-        "songId": "相同 Song ID 的谱面会被识别为同一首曲目；建议使用大于 6000 的编号，以免与官方曲目冲突",
+        "songId": "相同 Song ID 的谱面会被识别为同一首曲目；建议使用 5000–7999 或 10000 以上，以避开官方常规曲（0–3xxx）与 WORLD'S END（8xxx）",
         "sortName": "用于曲目列表排序，建议填写拼音与大写字母"
       },
       "metaInstructions": ["打开「Edit chart property」", "切换到 Comments 选项卡", "添加以下命令"]
+    },
+    "page": {
+      "chapters": "帮助目录",
+      "chaptersAriaLabel": "帮助章节导航",
+      "onThisPage": "本页目录",
+      "paginationAriaLabel": "章节翻页",
+      "previous": "上一篇",
+      "next": "下一篇",
+      "codeSnippet": "示例",
+      "copyCode": "复制",
+      "copied": "已复制",
+      "fallbackNoticeTitle": "暂仅提供简体中文正文",
+      "fallbackNotice": "帮助文档目前仅提供简体中文版本，英文翻译将在后续版本补齐"
     },
     "enlargeImage": "放大截图",
     "imageTitle": "操作示意图"
@@ -495,7 +509,7 @@
       "noAudioInChart": "谱面中没有指定音源文件，请另行选择或拖入文件"
     },
     "notify": {
-      "invalidDrop": "请拖入谱面文件或 WAV、OGG、MP3 音源。",
+      "invalidDrop": "请拖入谱面文件或 WAV、FLAC、OGG、M4A、MP3 音源。",
       "missingAudioOrSongId": "请选择音源文件，并输入整数形式的歌曲 ID。",
       "invalidTiming": "请检查同步设置。"
     }
@@ -622,7 +636,7 @@
     },
     "notify": {
       "missingFolder": "请先选择谱面文件夹。",
-      "missingNameOrConfig": "请输入四字符 Option 名称，或选择包含 options.json 的文件夹。",
+      "missingNameOrConfig": "请输入以字母 A 开头的 1 至 4 个字符作为 Option 名称，或选择包含 options.json 的文件夹。",
       "noop": "请至少选择一种转换内容，或启用 Event.xml。"
     }
   },
