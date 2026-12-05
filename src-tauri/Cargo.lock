@@ -2755,7 +2755,7 @@ dependencies = [
 
 [[package]]
 name = "penguin-tools"
-version = "3.0.7"
+version = "4.1.0"
 dependencies = [
  "chrono",
  "notify",
