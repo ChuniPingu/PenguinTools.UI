@@ -32,6 +32,15 @@ void i18n.use(initReactI18next).init({
   },
 });
 
+i18n.on("languageChanged", (language) => {
+  if (language === "zh-Hans") {
+    void import("./fonts/zh-Hans.css").catch(() => undefined);
+  }
+});
+
+// Noto CJK also covers content in languages other than the interface language.
+void import("./fonts/noto-cjk.css").catch(() => undefined);
+
 export const t = i18n.t.bind(i18n);
 
 function parseLocaleFile(file: string): { bundleName: string; lang: string } | null {
