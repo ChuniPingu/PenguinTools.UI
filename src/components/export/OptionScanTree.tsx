@@ -24,14 +24,23 @@ function chartFileName(filePath: string): string {
   return parts[parts.length - 1] ?? filePath;
 }
 
-function chartTreeLabel(chart: OptionScanBook["charts"][number]): string {
+function chartTreeLabel(chart: OptionScanBook["charts"][number]) {
   if (isWorldsEndDifficulty(chart.difficulty)) {
-    const weLabel = chart.weTag?.name?.trim() || "WE";
+    const tagName = chart.weTag?.name?.trim();
+    // The CLI sends its default asset entry when there is no tag.
+    const tag = chart.weTag?.id === -1 && tagName === "Invalid" ? "" : tagName;
     const weDifficulty = formatWeDifficulty(
       chart.weDifficultyId ?? 0,
       chart.weDifficulty?.trim() ?? "",
     );
-    return [weLabel, weDifficulty].filter(Boolean).join(" ");
+
+    return (
+      <>
+        <span className="sr-only">{normalizeDifficultyName(chart.difficulty)} </span>
+        <span className="min-w-[1em] truncate">{tag}</span>
+        <span className="shrink-0">{weDifficulty}</span>
+      </>
+    );
   }
 
   return `${normalizeDifficultyName(chart.difficulty)} ${chart.level.toFixed(1)}`;

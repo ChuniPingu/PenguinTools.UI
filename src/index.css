@@ -132,16 +132,12 @@
   --cli-toggle-bg-active: var(--background);
   --cli-toggle-fg-active: var(--foreground);
   --cli-toggle-bg-active-hover: var(--background);
-  --difficulty-basic: #22ad39;
-  --difficulty-advanced: #f39800;
-  --difficulty-expert: #f12929;
-  --difficulty-master: #ae0cd2;
-  --difficulty-ultima: #700020;
-  --difficulty-worlds-end: #1a1a1a;
-  --difficulty-worlds-end-foreground: #ffffff;
-  --difficulty-bright-foreground: #0c0b09;
-  --difficulty-master-foreground: var(--difficulty-foreground);
-  --difficulty-foreground: #ffffff;
+  --difficulty-basic: #226737;
+  --difficulty-advanced: #774900;
+  --difficulty-expert: #a42026;
+  --difficulty-master: #762399;
+  --difficulty-ultima: #90224f;
+  --difficulty-worlds-end: #211f1a;
   --diagnostic-red: #b42318;
   --diagnostic-yellow: #ca8a04;
   --diagnostic-blue: #1d4ed8;
@@ -190,22 +186,33 @@
   --cli-toggle-bg-active: var(--background);
   --cli-toggle-fg-active: var(--foreground);
   --cli-toggle-bg-active-hover: var(--background);
-  --difficulty-basic: #2ed64a;
-  --difficulty-advanced: #ffb030;
-  --difficulty-expert: #ff4545;
-  --difficulty-master: #cc30f0;
-  --difficulty-ultima: #a0003a;
-  --difficulty-worlds-end: #ffffff;
-  --difficulty-worlds-end-foreground: #1a1a1a;
-  --difficulty-master-foreground: var(--difficulty-bright-foreground);
-  --difficulty-foreground: #ffffff;
+  --difficulty-basic: #70dd8e;
+  --difficulty-advanced: #ffc268;
+  --difficulty-expert: #ff9691;
+  --difficulty-master: #e1a4fc;
+  --difficulty-ultima: #ffa6c9;
+  --difficulty-worlds-end: #f4f1e8;
   --diagnostic-red: #f97066;
   --diagnostic-yellow: #fac515;
   --diagnostic-blue: #53b1fd;
   --diagnostic-muted: #98a2b3;
 }
 
+.difficulty-badge {
+  color: var(--difficulty-color);
+  background-color: var(--card);
+  background-color: color-mix(in srgb, var(--difficulty-color) 10%, var(--card));
+  border-color: var(--difficulty-color);
+  border-color: color-mix(in srgb, var(--difficulty-color) 55%, var(--card));
+}
+
 @media (forced-colors: active) {
+  .difficulty-badge {
+    color: CanvasText;
+    background-color: Canvas;
+    border-color: CanvasText;
+  }
+
   :root,
   :root.dark {
     --brand-indicator: Highlight;
