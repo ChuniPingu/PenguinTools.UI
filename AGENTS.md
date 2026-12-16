@@ -1,24 +1,25 @@
 # PenguinTools.UI guidance
 
-Use `vpx` for standalone TypeScript scripts.
+## Goal
 
-After a full React Doctor scan, use subagents as needed to triage independent components. Group findings with a shared cause and verify the combined result once.
+Players can complete the requested task across the UI and CLI boundary described in [architecture](docs/architecture.md).
+Keep credentials, private implementation details and internal release settings out of public artifacts and notes.
 
-- Keep credentials and private implementation details out of public source and artifacts. Release notes are public; omit private repository links and internal release configuration.
-- Publish UI binaries to the UI repository and the S3 mirror as described in [releases](docs/release.md).
-- `external/PenguinTools/` is a separate repository. Change its source or submodule reference when the task needs it, and follow its [guidance](external/PenguinTools/AGENTS.md).
+## Deliverables
 
-## Documentation
-
-- Update docs when usage, public contracts, prerequisites, or lasting architecture constraints change. Revise existing passages; keep one primary location per fact. Put investigation and validation notes in PRs or commits.
-- Keep READMEs to overview, prerequisites, quick start, common commands, and links. Tool and library versions belong in configuration.
-- Use [architecture](docs/architecture.md) for runtime and CLI boundaries, [development](docs/development.md) for setup and checks, [releases](docs/release.md) for publishing, and [release notes](docs/changelog.md) for changelog conventions.
+Include the affected controls, translations and any changed usage or contract in the owning document.
+The [CLI](external/PenguinTools/AGENTS.md) is a separate repository. Edit backend catalogs there in `locales/`.
+For releases, follow [publishing](docs/release.md) and [release notes](docs/changelog.md) for the UI repository and S3 mirror.
 
 ## UI and messages
 
-- Use Base UI primitives with `render` and `mergeProps`, following `src/components/ui/`.
-- Use `useTranslation()` with `ui.*` keys for UI text and `resolveMessage()` for CLI `MessageDescriptor` payloads. Add keys to both language catalogs.
-- Keep UI-authored toast messages in each feature's `notify` group, such as `ui.tasks.notify.failed`; use `ui.common.notify` for shared messages. Give inline text its own key when both uses need similar wording.
-- Edit backend catalogs in `external/PenguinTools/locales/`. See [locale setup](docs/development.md#ui-and-translations) for repairing their symlinks under `src/locales/`.
-- Use `ui.properties.<field>.description` for every tooltip for that field.
-- In `ui.zh-Hans.json`, end field descriptions and messages in `notify` groups with `。`; omit it on other strings.
+- Use Base UI primitives with `render` and `mergeProps` as in `src/components/ui/`.
+- Use `useTranslation()` for `ui.*` and `resolveMessage()` for CLI `MessageDescriptor` payloads.
+- Keep toasts under the feature's `notify` group or `ui.common.notify` for shared messages. Give inline text separate keys.
+- Reuse `ui.properties.<field>.description` for field tooltips. In `ui.zh-Hans.json`, end descriptions and notifications with `。` and omit it elsewhere.
+
+## Acceptance criteria
+
+Run the relevant [checks](docs/development.md#checks). Exercise the affected flow, including failure feedback.
+Verify both catalogs resolve changed keys and [backend links](docs/development.md#ui-and-translations) work.
+Use `vpx` for standalone TypeScript scripts.
