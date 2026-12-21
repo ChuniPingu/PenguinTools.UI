@@ -1,5 +1,8 @@
 import { ChartProperties } from "@/components/convert/ChartProperties";
-import { EditorChartFormatField } from "@/components/convert/EditorChartFormatField";
+import {
+  EditorChartFormatField,
+  EditorTargetField,
+} from "@/components/convert/EditorChartFormatField";
 import { useTranslation } from "react-i18next";
 import { FieldGroup } from "@/components/ui/field";
 import { FileChangedAlert } from "@/components/layout/FileChangedAlert";
@@ -28,6 +31,7 @@ export function ChartExtractPage() {
     mainBpm,
     insertBlankMeasure,
     chartFormat,
+    editorTarget,
   } = useToolPageStore((state) => state.extractChart);
   const patchExtractChart = useToolPageStore((state) => state.patchExtractChart);
   const { fileChangedAt, inspectChart, query } = useChartInspection("extractChart");
@@ -74,6 +78,7 @@ export function ChartExtractPage() {
     if (!output) return;
     void query.runCommand(
       chartConvertArgs(chartPath, output, {
+        editorTarget,
         songId: parsedSongId,
         designer,
         difficultyId,
@@ -114,6 +119,11 @@ export function ChartExtractPage() {
             id="extract-chart-format"
             value={chartFormat}
             onChange={(value) => patchExtractChart({ chartFormat: value })}
+          />
+          <EditorTargetField
+            id="extract-editor-target"
+            value={editorTarget}
+            onChange={(value) => patchExtractChart({ editorTarget: value })}
           />
         </ChartProperties>
       </ConvertWorkspace>

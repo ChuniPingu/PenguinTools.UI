@@ -113,3 +113,15 @@ describe.each<InspectedPage>(["chart", "extractChart"])("%s inspection", (page) 
     expect(useToolPageStore.getState()[page]).toMatchObject({ inspectedPath: "", data: null });
   });
 });
+
+it("keeps Giftia extraction opt-in and independent for each tool", () => {
+  useToolPageStore.setState(useToolPageStore.getInitialState(), true);
+  const store = useToolPageStore.getState();
+  expect(store.extractChart.editorTarget).toBe("auto");
+  expect(store.extractMusic.editorTarget).toBe("auto");
+  store.patchExtractChart({ editorTarget: "extended" });
+  store.patchExtractChart({ chartPath: "a.c2s", chartFormat: "ugc" });
+  expect(useToolPageStore.getState().extractChart.editorTarget).toBe("extended");
+  expect(useToolPageStore.getState().extractMusic.editorTarget).toBe("auto");
+  useToolPageStore.setState(useToolPageStore.getInitialState(), true);
+});

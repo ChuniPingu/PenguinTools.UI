@@ -1,5 +1,12 @@
 import { changeExtension, optionBuildOutputDir } from "@/lib/paths";
 
+export const EDITOR_TARGETS = ["auto", "standard", "legacy", "extended"] as const;
+export type EditorTarget = (typeof EDITOR_TARGETS)[number];
+
+function appendEditorTarget(args: string[], target?: EditorTarget) {
+  if (target && target !== "auto") args.push("--editor-target", target);
+}
+
 export interface CliProgressOptions {
   noProgress?: boolean;
 }
@@ -21,6 +28,7 @@ export function chartConvertArgs(
   overrides?: {
     songId?: number;
     designer?: string;
+    editorTarget?: EditorTarget;
     difficultyId?: number;
     mainBpm?: number;
     insertBlankMeasure?: boolean;
@@ -29,6 +37,7 @@ export function chartConvertArgs(
 ): string[] {
   const output = outputPath ?? changeExtension(chartPath, ".c2s");
   const args = ["chart", "convert", chartPath, output];
+  if (/\.(mgxc|ugc)$/i.test(output)) appendEditorTarget(args, overrides?.editorTarget);
   if (overrides?.songId != null) args.push("--song-id", String(overrides.songId));
   if (overrides?.designer != null) args.push("--designer", overrides.designer);
   if (overrides?.difficultyId != null) args.push("--difficulty-id", String(overrides.difficultyId));
@@ -217,6 +226,7 @@ export function stageFilesBuildArgs(
 }
 
 export interface MusicExtractSettings {
+  editorTarget?: EditorTarget;
   chartFormat?: "mgxc" | "ugc";
   hcaKey?: string;
   noAudio?: boolean;
@@ -231,6 +241,7 @@ export function musicExtractArgs(
 ): string[] {
   const args = ["music", "extract", inputPath, outputDir];
   if (settings?.chartFormat) args.push("--chart-format", settings.chartFormat);
+  appendEditorTarget(args, settings?.editorTarget);
   if (settings?.hcaKey) args.push("--hca-key", settings.hcaKey);
   if (settings?.noAudio) args.push("--no-audio");
   if (settings?.noJacket) args.push("--no-jacket");

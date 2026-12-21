@@ -83,3 +83,21 @@ it("interpolates diagnostic titles and falls back for unknown future messages", 
   ).toBe("BPM 填写不正确");
   expect(resolveDiagnosticTitle({ key: "future.diagnostic" })).toBe("future.diagnostic");
 });
+
+it.each(["en", "zh-Hans"])("explains editor incompatibilities in %s", async (language) => {
+  await i18n.changeLanguage(language);
+  const diagnostic = {
+    key: "diag.mgcrit.editor_target_air_direction",
+    args: { arg0: "Margrete 1.9" },
+  };
+  expect(resolveDiagnosticTitle(diagnostic)).toBe(
+    language === "en" ? "Cannot keep the AIR arrow direction" : "无法保留 AIR 箭头方向",
+  );
+  expect(resolveMessage(diagnostic)).toContain("Margrete 1.9");
+  expect(resolveMessage(diagnostic)).toContain("MGXC");
+  expect(resolveMessage(diagnostic)).not.toContain("{");
+  const invalid = { key: "diag.mgcrit.invalid_slide_lines" };
+  expect(resolveDiagnosticTitle(invalid)).toContain("SLIDE");
+  expect(resolveMessage(invalid)).toContain("SLIDE");
+  expect(resolveMessage(invalid)).not.toMatch(/xns1|ordinal|metadata|MGR_|diag\./);
+});

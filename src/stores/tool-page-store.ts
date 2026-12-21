@@ -1,3 +1,4 @@
+import type { EditorTarget } from "@/lib/cli-commands";
 import { create } from "zustand";
 import type { ApplicationEntry, ChartInspectData, OptionScanBook } from "@/lib/cli-results";
 import { DEFAULT_CHART_FILE_DISCOVERY } from "@/lib/chart-file-discovery";
@@ -116,15 +117,19 @@ interface StagePageState {
   effects: string[];
 }
 
-interface ExtractMusicPageState {
+interface EditorOutputSettings {
+  chartFormat: "mgxc" | "ugc";
+  editorTarget: EditorTarget;
+}
+
+interface ExtractMusicPageState extends EditorOutputSettings {
   musicXmlPath: string;
   hcaKey: string;
   noAudio: boolean;
   noJacket: boolean;
-  chartFormat: "mgxc" | "ugc";
 }
 
-type ExtractChartPageState = ChartPageState & { chartFormat: "mgxc" | "ugc" };
+type ExtractChartPageState = ChartPageState & EditorOutputSettings;
 
 export type InspectedPage = "chart" | "extractChart";
 
@@ -230,6 +235,7 @@ export const useToolPageStore = create<ToolPageStore>((set) => ({
   },
   extractMusic: {
     chartFormat: "mgxc",
+    editorTarget: "auto",
     musicXmlPath: "",
     hcaKey: DEFAULT_HCA_KEY,
     noAudio: false,
@@ -237,6 +243,7 @@ export const useToolPageStore = create<ToolPageStore>((set) => ({
   },
   extractChart: {
     chartFormat: "mgxc",
+    editorTarget: "auto",
     chartPath: "",
     inspectedPath: "",
     data: null,

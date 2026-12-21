@@ -148,6 +148,17 @@
     "genre": "设置此曲目所属的流派分类"
   },
   "properties": {
+    "editorTarget": {
+      "label": "制谱器版本",
+      "description": "默认适用于原版 Margrete。选择严格检查后，遇到不兼容的内容会停止导出。",
+      "options": {
+        "auto": "原版（默认）",
+        "standard": "Margrete 1.9（严格检查）",
+        "legacy": "Margrete 1.8",
+        "extended": "Giftia 扩展版"
+      },
+      "extendedHint": "原版 Margrete 可能无法正常打开此谱面"
+    },
     "chartFormat": {
       "label": "输出谱面格式"
     },

@@ -9,6 +9,47 @@ import {
   stageFilesBuildArgs,
 } from "@/lib/cli-commands";
 
+describe("editor output targets", () => {
+  it.each(["standard", "legacy", "extended"] as const)(
+    "passes %s only for editor output",
+    (editorTarget) => {
+      for (const chartFormat of ["mgxc", "ugc"] as const) {
+        const output = `out.${chartFormat}`;
+        expect(chartConvertArgs("in.c2s", output, { editorTarget })).toEqual([
+          "chart",
+          "convert",
+          "in.c2s",
+          output,
+          "--editor-target",
+          editorTarget,
+        ]);
+        expect(musicExtractArgs("Music.xml", "out", { chartFormat, editorTarget })).toEqual([
+          "music",
+          "extract",
+          "Music.xml",
+          "out",
+          "--chart-format",
+          chartFormat,
+          "--editor-target",
+          editorTarget,
+        ]);
+      }
+      expect(chartConvertArgs("in.ugc", "out.c2s", { editorTarget })).not.toContain(
+        "--editor-target",
+      );
+    },
+  );
+
+  it("keeps the original invocation for default extraction", () => {
+    expect(chartConvertArgs("in.c2s", "out.mgxc", { editorTarget: "auto" })).toEqual(
+      chartConvertArgs("in.c2s", "out.mgxc"),
+    );
+    expect(musicExtractArgs("Music.xml", "out", { editorTarget: "auto" })).toEqual(
+      musicExtractArgs("Music.xml", "out"),
+    );
+  });
+});
+
 describe("direct convert CLI arguments", () => {
   it("includes chart overrides", () => {
     expect(

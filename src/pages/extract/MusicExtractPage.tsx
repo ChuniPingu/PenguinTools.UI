@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { EditorChartFormatField } from "@/components/convert/EditorChartFormatField";
+import {
+  EditorChartFormatField,
+  EditorTargetField,
+} from "@/components/convert/EditorChartFormatField";
 import { FieldGroup } from "@/components/ui/field";
 import { FileFolderPicker } from "@/components/layout/FileFolderPicker";
 import { HcaKeyField } from "@/components/layout/HcaKeyField";
@@ -28,7 +31,7 @@ export function MusicExtractPage() {
   const { t } = useTranslation();
   const task = usePageTask("extractMusic");
   const { notifyError, notifyInfo } = useApp();
-  const { musicXmlPath, hcaKey, noAudio, noJacket, chartFormat } = useToolPageStore(
+  const { musicXmlPath, hcaKey, noAudio, noJacket, chartFormat, editorTarget } = useToolPageStore(
     (state) => state.extractMusic,
   );
   const patchExtractMusic = useToolPageStore((state) => state.patchExtractMusic);
@@ -63,6 +66,7 @@ export function MusicExtractPage() {
     void task.runCommand(
       musicExtractArgs(musicXmlPath, output, {
         chartFormat,
+        editorTarget,
         hcaKey: hcaKey.trim() || undefined,
         noAudio,
         noJacket,
@@ -100,6 +104,11 @@ export function MusicExtractPage() {
               id="extract-music-chart-format"
               value={chartFormat}
               onChange={(value) => patchExtractMusic({ chartFormat: value })}
+            />
+            <EditorTargetField
+              id="extract-music-editor-target"
+              value={editorTarget}
+              onChange={(value) => patchExtractMusic({ editorTarget: value })}
             />
             <HcaKeyField
               id="extract-music-hca-key"

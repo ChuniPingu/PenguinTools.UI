@@ -148,6 +148,17 @@
     "genre": "Set the genre category this song belongs to."
   },
   "properties": {
+    "editorTarget": {
+      "label": "Chart editor",
+      "description": "The default works with the official version of Margrete. Strict mode stops the export if the chart uses unsupported features.",
+      "options": {
+        "auto": "Margrete (default)",
+        "standard": "Margrete 1.9 (strict)",
+        "legacy": "Margrete 1.8",
+        "extended": "Giftia (extended)"
+      },
+      "extendedHint": "This chart may not open correctly in the official version of Margrete."
+    },
     "chartFormat": {
       "label": "Output chart format"
     },
