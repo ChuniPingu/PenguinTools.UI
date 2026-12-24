@@ -150,10 +150,9 @@
   "properties": {
     "editorTarget": {
       "label": "Chart editor",
-      "description": "The default works with the official version of Margrete. Strict mode stops the export if the chart uses unsupported features.",
       "options": {
         "auto": "Margrete (default)",
-        "standard": "Margrete 1.9 (strict)",
+        "standard": "Margrete 1.9",
         "legacy": "Margrete 1.8",
         "extended": "Giftia (extended)"
       },

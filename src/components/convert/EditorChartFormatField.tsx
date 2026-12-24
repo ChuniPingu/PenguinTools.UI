@@ -61,11 +61,7 @@ export function EditorTargetField({
   const { t } = useTranslation();
   const label = (target: EditorTarget) => t(`ui.properties.editorTarget.options.${target}`);
   return (
-    <PropertyRow
-      label={t("ui.properties.editorTarget.label")}
-      description={t("ui.properties.editorTarget.description")}
-      htmlFor={id}
-    >
+    <PropertyRow label={t("ui.properties.editorTarget.label")} htmlFor={id}>
       <Combobox
         items={EDITOR_TARGETS}
         value={value}
