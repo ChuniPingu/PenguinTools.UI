@@ -112,6 +112,7 @@ describe.each(["en", "zh-Hans"])("diagnostic inspector in %s", (language) => {
       const html = render(diagnostic);
       expect(details.title, diagnostic.message.key).not.toMatch(/^(?:titles\.|diag\.|app\.|cli\.)/);
       expect(details.title, diagnostic.message.key).not.toMatch(/\{[^{}]+\}/);
+      expect(details.description ?? "", diagnostic.message.key).not.toMatch(/\{[^{}]+\}/);
       expect(html, diagnostic.message.key).not.toContain("ui.diagnostics.");
       expect(html, diagnostic.message.key).not.toContain("titles.diag.");
     }

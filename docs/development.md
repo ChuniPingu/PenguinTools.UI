@@ -56,6 +56,8 @@ Remove-Item Env:TAURI_CONFIG
 
 Follow [AGENTS.md](../AGENTS.md#ui-and-messages) for component and translation conventions. CLI descriptors are resolved by [messages.ts](../src/lib/messages.ts) through the setup-created catalog symlinks.
 
+To review chart editor translations, run `vp run dev` and open **Settings → Debug → Show all diagnostics**. Search for a note type or message key. The list shows the title. Select a row to check the explanation and any suggested action in either language.
+
 To repair only the locale links, preserving the current submodule checkout:
 
 ```powershell

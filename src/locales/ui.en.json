@@ -156,7 +156,7 @@
         "legacy": "Margrete 1.8",
         "extended": "Giftia (extended)"
       },
-      "extendedHint": "This chart may not open correctly in the official version of Margrete."
+      "extendedHint": "Charts made for Giftia may not open correctly in the official version of Margrete."
     },
     "chartFormat": {
       "label": "Output chart format"

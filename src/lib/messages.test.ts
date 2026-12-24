@@ -90,14 +90,76 @@ it.each(["en", "zh-Hans"])("explains editor incompatibilities in %s", async (lan
     key: "diag.mgcrit.editor_target_air_direction",
     args: { arg0: "Margrete 1.9" },
   };
-  expect(resolveDiagnosticTitle(diagnostic)).toBe(
-    language === "en" ? "Cannot keep the AIR arrow direction" : "无法保留 AIR 箭头方向",
-  );
-  expect(resolveMessage(diagnostic)).toContain("Margrete 1.9");
+  const title = resolveDiagnosticTitle(diagnostic);
+  for (const term of ["UGC", "AIR-HOLD", "AIR-SLIDE"]) expect(title).toContain(term);
   expect(resolveMessage(diagnostic)).toContain("MGXC");
-  expect(resolveMessage(diagnostic)).not.toContain("{");
+  const hiddenLine = {
+    key: "diag.mgcrit.editor_target_no_line",
+    args: { arg0: "Margrete 1.8" },
+  };
+  const centerLine = language === "en" ? "center line" : "中线";
+  expect(resolveDiagnosticTitle(hiddenLine)).toContain("Margrete 1.8");
+  expect(resolveDiagnosticTitle(hiddenLine)).toContain(centerLine);
+  expect(resolveMessage(hiddenLine)).toContain(centerLine);
+  expect(resolveMessage(hiddenLine)).toContain("Margrete 1.9");
+  const partialLine = { key: "diag.mgcrit.editor_target_slide_lines" };
+  expect(resolveDiagnosticTitle(partialLine)).toContain(centerLine);
+  expect(resolveMessage(partialLine)).toContain(centerLine);
+  expect(resolveMessage(partialLine)).toContain("Giftia");
   const invalid = { key: "diag.mgcrit.invalid_slide_lines" };
-  expect(resolveDiagnosticTitle(invalid)).toContain("SLIDE");
-  expect(resolveMessage(invalid)).toContain("SLIDE");
+  expect(resolveDiagnosticTitle(invalid)).toContain(centerLine);
+  expect(resolveMessage(invalid)).toContain(centerLine);
   expect(resolveMessage(invalid)).not.toMatch(/xns1|ordinal|metadata|MGR_|diag\./);
+  expect(resolveMessage({ key: "diag.warn.c2s_segmented_slide_judgements" })).toContain(centerLine);
 });
+
+it.each(["en", "zh-Hans"])(
+  "distinguishes AIR-HOLD conversion and repair in %s",
+  async (language) => {
+    await i18n.changeLanguage(language);
+    const controls = { key: "diag.warn.ugc_air_hold_controls" };
+    expect(resolveMessage(controls)).toContain("AIR-ACTION");
+    const repaired = { key: "diag.warn.ugc_legacy_air_hold_normalized" };
+    expect(resolveMessage(repaired)).toContain(language === "en" ? "older editor" : "旧版制谱器");
+    expect(resolveMessage(repaired)).not.toMatch(/AIR-ACTION|judgement|判定/i);
+  },
+);
+
+it.each(["en", "zh-Hans"])("names the AIR-CRUSH axis setting in %s", async (language) => {
+  await i18n.changeLanguage(language);
+  const legacy = {
+    key: "diag.mgcrit.editor_target_rotation",
+    args: { arg0: "Margrete 1.8" },
+  };
+  const title = resolveDiagnosticTitle(legacy);
+  expect(title).toContain("Margrete 1.8");
+  expect(title).toContain(language === "en" ? "X axis" : "X 轴");
+  const manual = resolveMessage({ key: "diag.mgcrit.legacy_crash_attributes" });
+  const alternative = resolveMessage(legacy);
+  for (const text of [manual, alternative]) {
+    expect(text).toContain(language === "en" ? "Axis Type" : "轴类型");
+    expect(text).toContain(language === "en" ? "X Axis (Normal)" : "X 轴");
+  }
+  expect(alternative).toContain("Margrete 1.9");
+  expect(manual).toContain(language === "en" ? "interval to 0" : "间隔设为 0");
+});
+
+it.each(["en", "zh-Hans"])(
+  "suggests fixes specific to each chart setting in %s",
+  async (language) => {
+    await i18n.changeLanguage(language);
+    const copyright = resolveMessage({
+      key: "diag.mgcrit.ugc_metadata_too_long",
+      args: { arg0: 68000, arg1: 65535 },
+    });
+    expect(copyright).toContain("68000");
+    expect(copyright).toContain("65535");
+    expect(copyright).not.toContain("MGXC");
+    expect(resolveMessage({ key: "diag.mgcrit.editor_origin_conflict" })).toContain(
+      i18n.t("ui.properties.blankMeasure.label"),
+    );
+    const c2s = resolveMessage({ key: "diag.mgcrit.unsupported_legacy_crash" });
+    expect(c2s).toContain(language === "en" ? "fixed interval" : "固定间隔");
+    expect(c2s).not.toContain("0");
+  },
+);

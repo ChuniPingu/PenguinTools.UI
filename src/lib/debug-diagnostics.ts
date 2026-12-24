@@ -1,4 +1,50 @@
-import type { CliDiagnosticPayload } from "@/lib/cli-types";
+import type { CliDiagnosticPayload, MessageDescriptor } from "@/lib/cli-types";
+
+const legacy = { arg0: "Margrete 1.8" };
+const standard = { arg0: "Margrete 1.9" };
+
+const editorMessages: MessageDescriptor[] = [
+  { key: "diag.mgcrit.editor_target_meter", args: standard },
+  { key: "diag.mgcrit.editor_target_slide_lines", args: standard },
+  { key: "diag.mgcrit.editor_target_click", args: standard },
+  { key: "diag.mgcrit.editor_target_coincident", args: standard },
+  { key: "diag.mgcrit.editor_target_negative_tick", args: standard },
+  { key: "diag.mgcrit.editor_target_geometry", args: standard },
+  { key: "diag.mgcrit.editor_target_air_color", args: standard },
+  { key: "diag.mgcrit.editor_target_air_direction", args: standard },
+  { key: "diag.mgcrit.editor_target_air_control", args: standard },
+  { key: "diag.mgcrit.editor_target_slide_end", args: standard },
+  { key: "diag.mgcrit.editor_target_lane", args: legacy },
+  { key: "diag.mgcrit.editor_target_no_line", args: legacy },
+  { key: "diag.mgcrit.editor_target_rotation", args: legacy },
+  { key: "diag.mgcrit.editor_target_crush_points", args: standard },
+  { key: "diag.mgcrit.editor_target_offscreen", args: standard },
+  { key: "diag.error.editor_target_invalid" },
+  { key: "diag.mgcrit.editor_conflict" },
+  { key: "diag.mgcrit.ugc_bar_conflict" },
+  { key: "diag.mgcrit.invalid_click_count" },
+  { key: "diag.mgcrit.invalid_air_height" },
+  { key: "diag.mgcrit.invalid_crush_points" },
+  { key: "diag.mgcrit.invalid_curve" },
+  { key: "diag.mgcrit.invalid_locked_curve" },
+  { key: "diag.mgcrit.invalid_slide_lines" },
+  { key: "diag.mgcrit.ugc_legacy_air_hold" },
+  { key: "diag.mgcrit.invalid_note_width", args: { arg0: 0 } },
+  { key: "diag.mgcrit.legacy_crash_attributes" },
+  { key: "diag.mgcrit.ugc_air_attachment_order" },
+  { key: "diag.mgcrit.ugc_metadata_too_long", args: { arg0: 68000, arg1: 65535 } },
+  { key: "diag.mgcrit.slide_too_long" },
+  { key: "diag.mgcrit.editor_origin_conflict" },
+  { key: "diag.mgcrit.unsupported_legacy_curve" },
+  { key: "diag.mgcrit.unsupported_legacy_crash" },
+  { key: "diag.warn.ex_tap_roles_not_restored" },
+  { key: "diag.warn.note_width_adjusted", args: { arg0: 0 } },
+  { key: "diag.warn.c2s_segmented_slide_judgements" },
+  { key: "diag.warn.ugc_air_hold_controls" },
+  { key: "diag.warn.ugc_legacy_air_hold_normalized" },
+  { key: "diag.warn.roundtrip_metadata_ignored" },
+  { key: "diag.warn.roundtrip_metadata_not_saved" },
+];
 
 /** Synthetic payloads for translation and structured diagnostic previews. */
 export const ALL_MESSAGE_DIAGNOSTICS: CliDiagnosticPayload[] = [
@@ -31,6 +77,10 @@ export const ALL_MESSAGE_DIAGNOSTICS: CliDiagnosticPayload[] = [
       timePosition: { bar: 48, beat: 3, tickOffset: 0 },
     },
   },
+  ...editorMessages.map((message) => ({
+    severity: message.key.startsWith("diag.warn.") ? "Warning" : "Error",
+    message,
+  })),
   // app
   {
     severity: "Error",
